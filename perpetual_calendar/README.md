@@ -1,6 +1,6 @@
-# Perpetual Calendar (Southern Hemisphere Almanac)
+# Perpetual Calendar (Dual-Hemisphere Solar Almanac)
 
-A 52-week perpetual calendar anchored in the Southern Hemisphere with bespoke vector iconography, seasonal composite posters, a date lookup CLI, and a static website synchronized with the Western (Gregorian) calendar.
+A 52-week perpetual calendar with a **`hemisphere` (`south` / `north`) parameter**, bespoke vector iconography, seasonal 12+1 composite posters, a date lookup CLI, and a static website synchronized with the Western (Gregorian) calendar featuring a live South/North hemisphere toggle.
 
 ## Calendar Design
 
@@ -14,16 +14,19 @@ A 52-week perpetual calendar anchored in the Southern Hemisphere with bespoke ve
   5. **Day of the Stars**
   6. **Day of the Moon**
   7. **Day of the Sun**
-- **Epoch:** **Monday, September 21, 2026** is **Day of Light, Week 1 of Spring, Year 1** (Southern Hemisphere).
-- **Gregorian Synchronization & Leap Years:**
-  - **Spring** (Weeks 1–13): `Sep 21 – Dec 20`
-  - **Summer** (Weeks 14–26): `Dec 21 – Mar 21` (`Dec 21 – Mar 20` in leap years)
-  - **Leap Festive Day — Day of the Great Turning** *(leap years only)*: `Mar 21` (Autumn Equinox, between Summer Week 13 and Autumn Week 1)
-  - **Autumn** (Weeks 27–39): `Mar 22 – Jun 20`
-  - **Winter** (Weeks 40–52): `Jun 21 – Sep 19`
-  - **Year Festive Day — Day of Time** *(every year)*: `Sep 20` (Eve of Spring Equinox, between Winter Week 13 and Spring Week 1)
+- **Global Epoch:** **Monday, September 21, 2026** is **Day of Light, Week 1 of Year 1** worldwide (**Spring Week 1** in `south`; **Autumn Week 1** in `north`).
+- **Dual-Hemisphere Synchronization:** Both hemispheres share the exact same Perpetual Year, week numbers (`W01–W52`), 7-day cycle, and Festive Days on every date on Earth while flipping seasons, astronomical markers, and seasonal motifs by 6 months:
 
-Placing the Leap Festive Day at the mid-year March 21 Equinox locks all four seasons and the Year Festive Day onto fixed Western calendar dates every year forever.
+| Quarter / Festive Day | Western Dates | Southern Hemisphere (`south`) | Northern Hemisphere (`north`) |
+| --- | --- | --- | --- |
+| **Weeks 1–13** | `Sep 21 – Dec 20` | **Spring** (Spring Equinox → Summer Solstice) | **Autumn** (Autumn Equinox → Winter Solstice) |
+| **Weeks 14–26** | `Dec 21 – Mar 21*` | **Summer** (Summer Solstice → Autumn Equinox) | **Winter** (Winter Solstice → Spring Equinox) |
+| **Leap Festive Day** | `Mar 21` *(leap years)* | **Day of the Great Turning** · Autumn Equinox | **Day of the Great Turning** · Spring Equinox |
+| **Weeks 27–39** | `Mar 22 – Jun 20` | **Autumn** (Autumn Equinox → Winter Solstice) | **Spring** (Spring Equinox → Summer Solstice) |
+| **Weeks 40–52** | `Jun 21 – Sep 19` | **Winter** (Winter Solstice → Spring Equinox) | **Summer** (Summer Solstice → Autumn Equinox) |
+| **Year Festive Day** | `Sep 20` *(every year)* | **Day of Time** · Eve of Spring | **Day of Time** · Eve of Autumn |
+
+Placing the Leap Festive Day on March 21 absorbs February 29 cleanly so all four seasons and the Year Festive Day stay locked to fixed Western dates across centuries.
 
 ---
 
@@ -32,7 +35,7 @@ Placing the Leap Festive Day at the mid-year March 21 Equinox locks all four sea
 ### Prerequisites
 
 - [uv](https://docs.astral.sh/uv/) (`0.10+`)
-- `rsvg-convert` (`librsvg2-tools`) for high-resolution PNG export of the SVG icons and season posters (optional if running with `--svg-only`).
+- `rsvg-convert` (`librsvg2-tools`) for high-resolution PNG export of SVG icons and season posters (optional when using `--svg-only`).
 
 ### Setup
 
@@ -45,7 +48,7 @@ uv sync
 
 ## Configuration
 
-Copy the example configuration file if you wish to override default asset paths, image sizes, or website parameters:
+Copy the example configuration file if you wish to override default hemisphere, asset paths, image sizes, or website parameters:
 
 ```bash
 cp config/settings.example.yaml config/settings.yaml
@@ -60,12 +63,14 @@ Configuration is resolved in this order:
 
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
-| `assets.output_dir` | `Path` | `assets` | Output directory for `icons/` and `seasons/` |
+| `calendar.hemisphere` | `"south" \| "north"` | `"south"` | Default hemisphere for date lookups |
+| `assets.output_dir` | `Path` | `assets` | Base output directory (`assets/south/` & `assets/north/`) |
 | `assets.icon_png_size` | `int` | `512` | PNG width/height in pixels for weekly & festive icons |
 | `assets.season_png_size` | `int` | `1600` | PNG width/height in pixels for seasonal composite posters |
 | `assets.export_png` | `bool` | `true` | Render PNG alongside SVG via `rsvg-convert` |
 | `site.output_dir` | `Path` | `site` | Output directory for the generated static website |
-| `site.title` | `str` | `Perpetual Calendar · Southern Hemisphere Almanac` | Website header title |
+| `site.title` | `str` | `Perpetual Calendar · Solar Almanac` | Website header title |
+| `site.default_hemisphere` | `"south" \| "north"` | `"south"` | Initial hemisphere shown when opening the site |
 | `site.default_year` | `int` | `1` | Initial Perpetual Year shown on the website |
 | `site.precomputed_start_year` | `int` | `1` | First year precomputed in `calendar_data.json` |
 | `site.precomputed_end_year` | `int` | `6` | Last year precomputed in `calendar_data.json` |
@@ -75,55 +80,60 @@ Configuration is resolved in this order:
 
 ## Initialization
 
-Generate all 52 weekly icons, 2 festive day icons, and 4 seasonal composite posters (SVG + PNG), then build the synchronized static website:
+Generate icons and seasonal composite posters for both hemispheres (SVG + PNG), then build the dual-hemisphere static website:
 
 ```bash
-uv run perpetual-assets
-uv run perpetual-site
+uv run perpetual-assets --hemisphere both
+uv run perpetual-site --hemisphere south
 ```
 
 This creates:
-- `assets/icons/week_01.svg` .. `week_52.svg` (and `.png`), plus `festive_year` and `festive_leap`
-- `assets/seasons/spring.svg`, `summer.svg`, `autumn.svg`, `winter.svg` (and `.png`)
-- `site/index.html` and all supporting self-contained static web assets
+- `assets/south/icons/week_01..52.{svg,png}`, `festive_year.{svg,png}`, `festive_leap.{svg,png}`
+- `assets/south/seasons/{spring,summer,autumn,winter}.{svg,png}`
+- `assets/north/icons/week_01..52.{svg,png}`, `festive_year.{svg,png}`, `festive_leap.{svg,png}`
+- `assets/north/seasons/{spring,summer,autumn,winter}.{svg,png}`
+- `site/index.html` and all self-contained web assets with an interactive **South / North** switcher
 
 ---
 
 ## Execution
 
-### 1. Look Up Today or Any Date (`YYYYMMDD`)
+### 1. Look Up Today or Any Date (`YYYYMMDD`) in Either Hemisphere
 
 ```bash
-# Today's date
+# Today's date (Southern Hemisphere default, or Northern Hemisphere)
 uv run perpetual-date --today
-# Or via the convenience script
-uv run scripts/lookup_date.py --today
+uv run perpetual-date --today --hemisphere north
 
-# Specific Gregorian dates (YYYYMMDD)
-uv run perpetual-date 20260921   # Epoch: Day of Light, Week 1 of Spring, Year 1
-uv run perpetual-date 20270920   # Year Festive Day (Day of Time)
-uv run perpetual-date 20280321   # Leap Festive Day (Day of the Great Turning)
+# Same date compared across hemispheres
+uv run perpetual-date 20260921 --hemisphere south   # Day of Light, Week 1 of Spring, Year 1
+uv run perpetual-date 20260921 --hemisphere north   # Day of Light, Week 1 of Autumn, Year 1
+uv run perpetual-date 20261226 --hemisphere south   # Day of the Moon, Week 1 of Summer (W14)
+uv run perpetual-date 20261226 --hemisphere north   # Day of the Moon, Week 1 of Winter (W14)
+uv run perpetual-date 20280321 --hemisphere north   # Leap Festive Day (Northern Spring Equinox)
 
-# Machine-readable JSON output (includes icon paths)
-uv run perpetual-date 20260921 --json
+# Machine-readable JSON output or via convenience script
+uv run perpetual-date 20260921 --hemisphere north --json
+uv run scripts/lookup_date.py --today --hemisphere north
 ```
 
 ### 2. Regenerate Icons & Season Composite Pictures
 
 ```bash
-uv run perpetual-assets
-# Or via convenience script
-uv run scripts/generate_assets.py
+uv run perpetual-assets --hemisphere both
+uv run perpetual-assets --hemisphere north
+uv run scripts/generate_assets.py --hemisphere south
 ```
 
 ### 3. Generate & Preview the Static Website
 
 ```bash
-uv run perpetual-site
-# Or via convenience script
-uv run scripts/build_site.py --start-year 1 --end-year 6
+# Default view set to south or north (live toggle switches both instantly)
+uv run perpetual-site --hemisphere south
+uv run perpetual-site --hemisphere north
+uv run scripts/build_site.py --hemisphere north --start-year 1 --end-year 6
 
-# Serve locally
+# Preview locally (also supports ?hemisphere=north or ?hemisphere=south)
 python3 -m http.server 8000 --directory site
 ```
 

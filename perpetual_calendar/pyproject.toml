@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "perpetual-calendar"
-version = "0.1.0"
-description = "Southern Hemisphere 52-week perpetual calendar with bespoke weekly icons, seasonal composite posters, date lookup CLI, and synchronized static website."
+version = "0.2.0"
+description = "Dual-hemisphere (South/North) 52-week perpetual calendar with bespoke weekly icons, seasonal composite posters, date lookup CLI, and synchronized static website."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [

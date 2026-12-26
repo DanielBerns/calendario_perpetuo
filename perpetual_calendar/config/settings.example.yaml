@@ -1,6 +1,9 @@
 # Perpetual Calendar Configuration Example
 # Copy to config/settings.yaml to customize defaults.
 
+calendar:
+  hemisphere: "south" # "south" or "north"
+
 assets:
   output_dir: "assets"
   icon_png_size: 512
@@ -9,7 +12,8 @@ assets:
 
 site:
   output_dir: "site"
-  title: "Perpetual Calendar · Southern Hemisphere Almanac"
+  title: "Perpetual Calendar · Solar Almanac"
+  default_hemisphere: "south" # "south" or "north"
   default_year: 1
   precomputed_start_year: 1
   precomputed_end_year: 6

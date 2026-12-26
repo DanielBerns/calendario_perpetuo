@@ -504,6 +504,32 @@ def _southern_cross(p: SeasonPalette) -> str:
     """
 
 
+def _north_star(p: SeasonPalette) -> str:
+    """Polaris crowning the Little Dipper constellation for the Northern Hemisphere."""
+    dipper_pts = [
+        (100, 48),  # Polaris
+        (84, 78),
+        (72, 102),
+        (88, 124),
+        (122, 118),
+        (132, 144),
+        (98, 148),
+    ]
+    path_d = "M 100 48 L 84 78 L 72 102 L 88 124 L 122 118 L 132 144 L 98 148 L 88 124"
+    minor_stars = "\n".join(
+        f'<circle cx="{x}" cy="{y}" r="4.5" fill="{p.gold}" stroke="{p.primary}" stroke-width="1.8"/>'
+        for x, y in dipper_pts[1:]
+    )
+    return f"""
+    <circle cx="100" cy="98" r="64" fill="{p.primary}" opacity="0.12"/>
+    <circle cx="100" cy="48" r="24" fill="{p.gold}" opacity="0.22"/>
+    <path d="{path_d}" fill="none" stroke="{p.accent}" stroke-width="2" stroke-dasharray="4 4"/>
+    {minor_stars}
+    <polygon points="{_star_points(100, 48, 20, 7, 8)}" fill="{p.gold}" stroke="{p.primary}" stroke-width="2.2"/>
+    <circle cx="100" cy="48" r="4" fill="{p.paper}"/>
+    """
+
+
 def _desert_mirage(p: SeasonPalette) -> str:
     return f"""
     <circle cx="100" cy="68" r="24" fill="{p.gold}" stroke="{p.primary}" stroke-width="3"/>
@@ -1002,6 +1028,7 @@ MOTIF_DRAWERS: dict[str, MotifDrawer] = {
     "coral_tide": _coral_tide,
     "wheat_sheaf": _wheat_sheaf,
     "southern_cross": _southern_cross,
+    "north_star": _north_star,
     "desert_mirage": _desert_mirage,
     "summer_balance": _summer_balance,
     # Autumn

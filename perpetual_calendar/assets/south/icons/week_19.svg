@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Week 19 (Southern Summer Week 6): Cicada Song">
+  <title>Week 19 (Southern Summer Week 6): Cicada Song</title>
+  <defs>
+    <radialGradient id="bg_week_19" cx="42%" cy="35%" r="68%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="52%" stop-color="#FFFBF2"/>
+      <stop offset="100%" stop-color="#FDE6BC"/>
+    </radialGradient>
+    <radialGradient id="glow_week_19" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E09F1F" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#E09F1F" stop-opacity="0"/>
+    </radialGradient>
+    
+  </defs>
+  
+    <g id="week_19">
+      
+        <circle cx="128" cy="128" r="118" fill="url(#bg_week_19)" stroke="#9A3412" stroke-width="3.4"/>
+        <circle cx="128" cy="128" r="110" fill="none" stroke="#E09F1F" stroke-width="1.5"/>
+        <circle cx="128.0" cy="14.0" r="1.8" fill="#E09F1F"/>
+<circle cx="185.0" cy="29.3" r="1.8" fill="#E09F1F"/>
+<circle cx="226.7" cy="71.0" r="1.8" fill="#E09F1F"/>
+<circle cx="242.0" cy="128.0" r="1.8" fill="#E09F1F"/>
+<circle cx="226.7" cy="185.0" r="1.8" fill="#E09F1F"/>
+<circle cx="185.0" cy="226.7" r="1.8" fill="#E09F1F"/>
+<circle cx="128.0" cy="242.0" r="1.8" fill="#E09F1F"/>
+<circle cx="71.0" cy="226.7" r="1.8" fill="#E09F1F"/>
+<circle cx="29.3" cy="185.0" r="1.8" fill="#E09F1F"/>
+<circle cx="14.0" cy="128.0" r="1.8" fill="#E09F1F"/>
+<circle cx="29.3" cy="71.0" r="1.8" fill="#E09F1F"/>
+<circle cx="71.0" cy="29.3" r="1.8" fill="#E09F1F"/>
+        
+      <g transform="translate(52, 34) scale(0.76)">
+        
+    <path d="M 52 66 A 64 64 0 0 1 148 66" fill="none" stroke="#E09F1F" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M 66 78 A 46 46 0 0 1 134 78" fill="none" stroke="#D97706" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M 48 142 A 64 64 0 0 0 152 142" fill="none" stroke="#E09F1F" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+    <ellipse cx="100" cy="108" rx="20" ry="34" fill="#9A3412" stroke="#9A3412" stroke-width="2.5"/>
+    <path d="M 96 86 C 68 96 60 132 76 154 C 90 142 96 118 98 98 Z"
+          fill="#E09F1F" fill-opacity="0.78" stroke="#9A3412" stroke-width="2.6"/>
+    <path d="M 104 86 C 132 96 140 132 124 154 C 110 142 104 118 102 98 Z"
+          fill="#E09F1F" fill-opacity="0.78" stroke="#9A3412" stroke-width="2.6"/>
+    <circle cx="88" cy="78" r="5" fill="#0E7490" stroke="#9A3412" stroke-width="2"/>
+    <circle cx="112" cy="78" r="5" fill="#0E7490" stroke="#9A3412" stroke-width="2"/>
+    <line x1="100" y1="74" x2="100" y2="146" stroke="#FFFBF2" stroke-width="2" opacity="0.7"/>
+    
+      </g>
+      <rect x="88" y="201" width="80" height="24" rx="12"
+            fill="#9A3412" stroke="#E09F1F" stroke-width="1.4"/>
+      <text x="128" y="217.5" text-anchor="middle"
+            font-family="'Inria Serif', 'Crimson', 'Garamond Libre', Georgia, serif" font-size="13" font-weight="700"
+            letter-spacing="1.2" fill="#FFFBF2">W19</text>
+    </g>
+    
+</svg>

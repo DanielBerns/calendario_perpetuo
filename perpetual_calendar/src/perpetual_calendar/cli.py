@@ -18,7 +18,9 @@ from rich.table import Table
 from rich.text import Text
 
 from perpetual_calendar.artwork import (
+    HemisphereTarget,
     generate_all_assets,
+    hemisphere_assets_root,
     render_festive_icon_svg,
     render_season_poster_svg,
     render_svg_to_png,
@@ -30,6 +32,10 @@ from perpetual_calendar.calendar_core import (
     parse_yyyymmdd,
 )
 from perpetual_calendar.config import load_config
+from perpetual_calendar.weeks_catalog import (
+    HEMISPHERE_DISPLAY_NAMES,
+    validate_hemisphere,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -50,9 +56,9 @@ def _ensure_lookup_assets(
     season_png_size: int,
 ) -> tuple[Path, Path | None, Path | None, Path | None]:
     """Ensure the icon (and season poster when applicable) exist on disk for `pdate`."""
-    resolved = assets_dir.expanduser().resolve()
-    icons_dir = resolved / "icons"
-    seasons_dir = resolved / "seasons"
+    hemi_root = hemisphere_assets_root(assets_dir, pdate.hemisphere)
+    icons_dir = hemi_root / "icons"
+    seasons_dir = hemi_root / "seasons"
     icons_dir.mkdir(parents=True, exist_ok=True)
     seasons_dir.mkdir(parents=True, exist_ok=True)
 
@@ -104,6 +110,8 @@ def build_lookup_payload(
         "gregorian_date": pdate.gregorian_date.isoformat(),
         "gregorian_yyyymmdd": pdate.gregorian_date.strftime("%Y%m%d"),
         "gregorian_weekday": pdate.gregorian_weekday,
+        "hemisphere": pdate.hemisphere,
+        "hemisphere_name": HEMISPHERE_DISPLAY_NAMES[pdate.hemisphere],
         "perpetual_year": pdate.year,
         "is_leap_year": pdate.is_leap_year,
         "day_of_year": pdate.day_of_year,
@@ -175,10 +183,12 @@ def _render_rich_lookup(
             f"(Day {pdate.day_of_week.number} of 7 · {pdate.day_of_week.element})"
         )
 
+    hemi_name = HEMISPHERE_DISPLAY_NAMES[pdate.hemisphere]
     table = Table.grid(padding=(0, 2))
     table.add_column(style="bold cyan", justify="right", no_wrap=True)
     table.add_column()
 
+    table.add_row("Hemisphere", hemi_name)
     table.add_row(
         "Western Date",
         f"{pdate.gregorian_weekday}, {pdate.gregorian_date.strftime('%B %d, %Y')} ({pdate.gregorian_date.isoformat()})",
@@ -206,7 +216,7 @@ def _render_rich_lookup(
     if season_png is not None:
         table.add_row("Season Poster PNG", str(season_png))
 
-    title = Text("Perpetual Calendar · Southern Hemisphere", style="bold")
+    title = Text(f"Perpetual Calendar · {hemi_name}", style="bold")
     console.print(Panel(table, title=title, border_style=border_color, expand=False))
 
 
@@ -227,10 +237,16 @@ def main_lookup(argv: Sequence[str] | None = None) -> int:
         help="Use today's local Gregorian date.",
     )
     parser.add_argument(
+        "--hemisphere",
+        choices=("south", "north"),
+        default=None,
+        help="Hemisphere for seasonal naming, motifs, and astronomical markers (default: south).",
+    )
+    parser.add_argument(
         "--assets-dir",
         type=Path,
         default=None,
-        help="Directory containing (or to store) generated SVG/PNG icons and season posters.",
+        help="Base directory containing (or to store) generated hemisphere SVG/PNG icons and posters.",
     )
     parser.add_argument(
         "--svg-only",
@@ -260,8 +276,9 @@ def main_lookup(argv: Sequence[str] | None = None) -> int:
         if not args.today and args.date_str is None:
             parser.error("Provide --today or a YYYYMMDD date string (e.g., 20260921).")
 
+        hemisphere = validate_hemisphere(args.hemisphere or config.calendar.hemisphere)
         target_date = date.today() if args.today else parse_yyyymmdd(args.date_str)
-        pdate = gregorian_to_perpetual(target_date)
+        pdate = gregorian_to_perpetual(target_date, hemisphere=hemisphere)
 
         assets_dir = args.assets_dir or config.assets.output_dir
         export_png = config.assets.export_png and not args.svg_only
@@ -300,16 +317,22 @@ def main_lookup(argv: Sequence[str] | None = None) -> int:
 
 
 def main_assets(argv: Sequence[str] | None = None) -> int:
-    """Entrypoint for `perpetual-assets`: generate all 52+2 icons and 4 season posters."""
+    """Entrypoint for `perpetual-assets`: generate icons and season posters."""
     parser = argparse.ArgumentParser(
         prog="perpetual-assets",
-        description="Generate all 52 weekly icons, 2 festive day icons, and 4 seasonal composite pictures (SVG + PNG).",
+        description="Generate 52 weekly icons, 2 festive day icons, and 4 seasonal composite pictures per hemisphere (SVG + PNG).",
     )
     parser.add_argument(
         "--output",
         type=Path,
         default=None,
         help="Destination directory for generated assets (default: assets/).",
+    )
+    parser.add_argument(
+        "--hemisphere",
+        choices=("south", "north", "both"),
+        default="both",
+        help="Which hemisphere asset set to generate (default: both).",
     )
     parser.add_argument(
         "--svg-only",
@@ -342,20 +365,23 @@ def main_assets(argv: Sequence[str] | None = None) -> int:
 
         out_dir = args.output or config.assets.output_dir
         export_png = config.assets.export_png and not args.svg_only
-        generated = generate_all_assets(
+        target: HemisphereTarget = args.hemisphere
+        generated_map = generate_all_assets(
             out_dir,
+            hemisphere=target,
             export_png=export_png,
             icon_png_size=args.icon_size or config.assets.icon_png_size,
             season_png_size=args.season_size or config.assets.season_png_size,
         )
         console = Console()
-        console.print(
-            f"[bold green]Generated assets in[/bold green] {generated.output_dir}\n"
-            f"  • Weekly & festive icons: {len(generated.icon_svgs)} SVG"
-            f"{f', {len(generated.icon_pngs)} PNG' if generated.icon_pngs else ''}\n"
-            f"  • Season composite posters: {len(generated.season_svgs)} SVG"
-            f"{f', {len(generated.season_pngs)} PNG' if generated.season_pngs else ''}"
-        )
+        for hemi, generated in generated_map.items():
+            console.print(
+                f"[bold green]Generated {HEMISPHERE_DISPLAY_NAMES[hemi]} assets in[/bold green] {generated.output_dir}\n"
+                f"  • Weekly & festive icons: {len(generated.icon_svgs)} SVG"
+                f"{f', {len(generated.icon_pngs)} PNG' if generated.icon_pngs else ''}\n"
+                f"  • Season composite posters: {len(generated.season_svgs)} SVG"
+                f"{f', {len(generated.season_pngs)} PNG' if generated.season_pngs else ''}"
+            )
         return 0
     except SystemExit as exc:
         return int(exc.code) if isinstance(exc.code, int) else 1
@@ -370,7 +396,7 @@ def main_site(argv: Sequence[str] | None = None) -> int:
 
     parser = argparse.ArgumentParser(
         prog="perpetual-site",
-        description="Generate a self-contained static website with the perpetual calendar synced to the Western calendar.",
+        description="Generate a self-contained static website with the perpetual calendar synced to the Western calendar and a live South/North hemisphere toggle.",
     )
     parser.add_argument(
         "--output",
@@ -383,6 +409,12 @@ def main_site(argv: Sequence[str] | None = None) -> int:
         type=Path,
         default=None,
         help="Directory of generated icons and season posters (auto-generated if absent).",
+    )
+    parser.add_argument(
+        "--hemisphere",
+        choices=("south", "north"),
+        default=None,
+        help="Default initial hemisphere displayed when opening the website (default: south).",
     )
     parser.add_argument(
         "--start-year",
@@ -419,10 +451,14 @@ def main_site(argv: Sequence[str] | None = None) -> int:
         config = load_config(config_path=args.config)
         _configure_logging(config.logging.level)
 
+        default_hemi = validate_hemisphere(
+            args.hemisphere or config.site.default_hemisphere
+        )
         built = build_static_site(
             args.output or config.site.output_dir,
             assets_dir=args.assets_dir or config.assets.output_dir,
             site_title=config.site.title,
+            default_hemisphere=default_hemi,
             default_year=args.default_year or config.site.default_year,
             start_year=args.start_year or config.site.precomputed_start_year,
             end_year=args.end_year or config.site.precomputed_end_year,
@@ -432,7 +468,8 @@ def main_site(argv: Sequence[str] | None = None) -> int:
         )
         console = Console()
         console.print(
-            f"[bold green]Static website built at[/bold green] {built.output_dir}\n"
+            f"[bold green]Dual-hemisphere static website built at[/bold green] {built.output_dir}\n"
+            f"  • Default hemisphere: {HEMISPHERE_DISPLAY_NAMES[built.default_hemisphere]} (live South/North toggle enabled)\n"
             f"  • Entry page: {built.index_html}\n"
             f"  • Calendar JSON: {built.data_json}\n"
             f"  • Preview locally: python3 -m http.server 8000 --directory {built.output_dir}"

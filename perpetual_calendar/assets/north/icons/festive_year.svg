@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Day of Time — Year Festive Day · Eve of Northern Autumn">
+  <title>Day of Time — Year Festive Day · Eve of Northern Autumn</title>
+  <defs>
+    <radialGradient id="bg_festive_year" cx="46%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#4A3D6B"/>
+      <stop offset="72%" stop-color="#231F32"/>
+      <stop offset="100%" stop-color="#1B1626"/>
+    </radialGradient>
+  </defs>
+  <g id="festive_year">
+    <circle cx="128" cy="128" r="120" fill="url(#bg_festive_year)" stroke="#E5B95C" stroke-width="4.2"/>
+    <circle cx="128" cy="128" r="108" fill="none" stroke="#E5B95C" stroke-width="1.4" stroke-dasharray="4 4"/>
+    <circle cx="242.0" cy="128.0" r="3.2" fill="#E5B95C"/><circle cx="208.6" cy="208.6" r="2.0" fill="#E5B95C"/><circle cx="128.0" cy="242.0" r="3.2" fill="#E5B95C"/><circle cx="47.4" cy="208.6" r="2.0" fill="#E5B95C"/><circle cx="14.0" cy="128.0" r="3.2" fill="#E5B95C"/><circle cx="47.4" cy="47.4" r="2.0" fill="#E5B95C"/><circle cx="128.0" cy="14.0" r="3.2" fill="#E5B95C"/><circle cx="208.6" cy="47.4" r="2.0" fill="#E5B95C"/>
+    <g transform="translate(44, 24) scale(0.84)">
+      
+    <line x1="100.0" y1="38.0" x2="100.0" y2="28.0" stroke="#E5B95C" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="123.7" y1="42.7" x2="127.6" y2="33.5" stroke="#E5B95C" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="143.8" y1="56.2" x2="150.9" y2="49.1" stroke="#E5B95C" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="157.3" y1="76.3" x2="166.5" y2="72.4" stroke="#E5B95C" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="162.0" y1="100.0" x2="172.0" y2="100.0" stroke="#E5B95C" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="157.3" y1="123.7" x2="166.5" y2="127.6" stroke="#E5B95C" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="143.8" y1="143.8" x2="150.9" y2="150.9" stroke="#E5B95C" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="123.7" y1="157.3" x2="127.6" y2="166.5" stroke="#E5B95C" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="100.0" y1="162.0" x2="100.0" y2="172.0" stroke="#E5B95C" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="76.3" y1="157.3" x2="72.4" y2="166.5" stroke="#E5B95C" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="56.2" y1="143.8" x2="49.1" y2="150.9" stroke="#E5B95C" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="42.7" y1="123.7" x2="33.5" y2="127.6" stroke="#E5B95C" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="38.0" y1="100.0" x2="28.0" y2="100.0" stroke="#E5B95C" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="42.7" y1="76.3" x2="33.5" y2="72.4" stroke="#E5B95C" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="56.2" y1="56.2" x2="49.1" y2="49.1" stroke="#E5B95C" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="76.3" y1="42.7" x2="72.4" y2="33.5" stroke="#E5B95C" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="100" cy="100" r="56" fill="none" stroke="#E5B95C" stroke-width="4"/>
+    <circle cx="100" cy="100" r="44" fill="none" stroke="#FAF6EC" stroke-width="1.8" stroke-dasharray="4 4"/>
+    <path d="M 100 56 A 44 44 0 0 0 100 144 A 30 30 0 0 1 100 56 Z" fill="#FAF6EC" opacity="0.9"/>
+    <circle cx="114" cy="100" r="22" fill="#E5B95C" stroke="#231F32" stroke-width="2.5"/>
+    <polygon points="100.0,66.0 108.5,91.5 134.0,100.0 108.5,108.5 100.0,134.0 91.5,108.5 66.0,100.0 91.5,91.5" fill="#FAF6EC" fill-opacity="0.92" stroke="#E5B95C" stroke-width="2.4"/>
+    <circle cx="100" cy="100" r="7" fill="#231F32" stroke="#E5B95C" stroke-width="2.5"/>
+    
+    </g>
+    <rect x="76" y="196" width="104" height="22" rx="11"
+          fill="#E5B95C" stroke="#FAF6EC" stroke-width="1.3"/>
+    <text x="128" y="211.2" text-anchor="middle"
+          font-family="'Inria Serif', 'Crimson', 'Garamond Libre', Georgia, serif" font-size="10.8" font-weight="700"
+          letter-spacing="1.2" fill="#1B1626">DAY OF TIME</text>
+  </g>
+</svg>

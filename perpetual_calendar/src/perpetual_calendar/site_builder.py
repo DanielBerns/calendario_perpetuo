@@ -1,4 +1,4 @@
-"""Static website generator for the synchronized Southern Hemisphere Perpetual Calendar."""
+"""Static website generator for the Dual-Hemisphere Perpetual Calendar."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from html import escape
 from pathlib import Path
 from typing import Any
 
-from perpetual_calendar.artwork import generate_all_assets
+from perpetual_calendar.artwork import generate_all_assets, hemisphere_assets_root
 from perpetual_calendar.calendar_core import (
     EPOCH_GREGORIAN,
     PerpetualDate,
@@ -18,10 +18,14 @@ from perpetual_calendar.calendar_core import (
 )
 from perpetual_calendar.weeks_catalog import (
     DAYS_OF_WEEK,
-    FESTIVE_LEAP_DAY,
-    FESTIVE_YEAR_DAY,
-    SEASONS,
-    WEEKS,
+    DEFAULT_HEMISPHERE,
+    HEMISPHERE_DISPLAY_NAMES,
+    HEMISPHERES,
+    Hemisphere,
+    get_festive_day,
+    get_seasons,
+    get_weeks,
+    validate_hemisphere,
 )
 
 logger = logging.getLogger(__name__)
@@ -32,6 +36,7 @@ class BuiltSite:
     """Paths produced by the static website build."""
 
     output_dir: Path
+    default_hemisphere: Hemisphere
     index_html: Path
     styles_css: Path
     app_js: Path
@@ -43,6 +48,7 @@ def _serialize_day(pdate: PerpetualDate) -> dict[str, Any]:
     return {
         "gregorian": pdate.gregorian_date.isoformat(),
         "gregorianWeekday": pdate.gregorian_weekday,
+        "hemisphere": pdate.hemisphere,
         "year": pdate.year,
         "isLeapYear": pdate.is_leap_year,
         "dayOfYear": pdate.day_of_year,
@@ -59,10 +65,9 @@ def _serialize_day(pdate: PerpetualDate) -> dict[str, Any]:
     }
 
 
-def _build_catalog_payload(
+def _build_hemisphere_payload(
+    hemisphere: Hemisphere,
     *,
-    site_title: str,
-    default_year: int,
     start_year: int,
     end_year: int,
     has_png: bool,
@@ -72,14 +77,15 @@ def _build_catalog_payload(
             "id": s.id,
             "name": s.name,
             "index": s.index,
+            "hemisphere": s.hemisphere,
             "hemisphereLabel": s.hemisphere_label,
             "gregorianSpan": s.gregorian_span,
             "astronomicalArc": s.astronomical_arc,
             "tagline": s.tagline,
             "weekStart": s.week_start,
             "weekEnd": s.week_end,
-            "posterSvg": f"assets/seasons/{s.id}.svg",
-            "posterPng": f"assets/seasons/{s.id}.png" if has_png else None,
+            "posterSvg": f"assets/{hemisphere}/seasons/{s.id}.svg",
+            "posterPng": f"assets/{hemisphere}/seasons/{s.id}.png" if has_png else None,
             "palette": {
                 "primary": s.palette.primary,
                 "secondary": s.palette.secondary,
@@ -91,25 +97,13 @@ def _build_catalog_payload(
                 "ringBg": s.palette.ring_bg,
             },
         }
-        for s in SEASONS
-    ]
-
-    days_payload = [
-        {
-            "number": d.number,
-            "name": d.name,
-            "shortName": d.short_name,
-            "symbol": d.symbol,
-            "element": d.element,
-            "balanceFocus": d.balance_focus,
-            "balancePrompt": d.balance_prompt,
-        }
-        for d in DAYS_OF_WEEK
+        for s in get_seasons(hemisphere)
     ]
 
     weeks_payload = [
         {
             "weekOfYear": w.week_of_year,
+            "hemisphere": w.hemisphere,
             "seasonId": w.season_id,
             "weekOfSeason": w.week_of_season,
             "title": w.title,
@@ -117,32 +111,39 @@ def _build_catalog_payload(
             "symbol": w.symbol,
             "isBalanceWeek": w.is_balance_week,
             "iconStem": w.icon_stem,
-            "iconSvg": f"assets/icons/{w.icon_stem}.svg",
-            "iconPng": f"assets/icons/{w.icon_stem}.png" if has_png else None,
+            "iconSvg": f"assets/{hemisphere}/icons/{w.icon_stem}.svg",
+            "iconPng": f"assets/{hemisphere}/icons/{w.icon_stem}.png"
+            if has_png
+            else None,
         }
-        for w in WEEKS
+        for w in get_weeks(hemisphere)
     ]
 
     festive_payload = {
-        f.kind: {
+        kind: {
             "kind": f.kind,
+            "hemisphere": f.hemisphere,
             "name": f.name,
             "subtitle": f.subtitle,
             "motto": f.motto,
             "symbol": f.symbol,
             "positionDescription": f.position_description,
             "iconStem": f.icon_stem,
-            "iconSvg": f"assets/icons/{f.icon_stem}.svg",
-            "iconPng": f"assets/icons/{f.icon_stem}.png" if has_png else None,
+            "iconSvg": f"assets/{hemisphere}/icons/{f.icon_stem}.svg",
+            "iconPng": f"assets/{hemisphere}/icons/{f.icon_stem}.png"
+            if has_png
+            else None,
         }
-        for f in (FESTIVE_YEAR_DAY, FESTIVE_LEAP_DAY)
+        for kind in ("year_day", "leap_day")
+        for f in (get_festive_day(kind, hemisphere),)
     }
 
     precomputed_years: dict[str, Any] = {}
     for year in range(start_year, end_year + 1):
-        sched = generate_year_schedule(year)
+        sched = generate_year_schedule(year, hemisphere=hemisphere)
         precomputed_years[str(year)] = {
             "year": sched.year,
+            "hemisphere": sched.hemisphere,
             "isLeapYear": sched.is_leap_year,
             "startDate": sched.start_date.isoformat(),
             "endDate": sched.end_date.isoformat(),
@@ -168,21 +169,59 @@ def _build_catalog_payload(
         }
 
     return {
-        "siteTitle": site_title,
-        "epochGregorian": EPOCH_GREGORIAN.isoformat(),
-        "defaultYear": default_year,
-        "precomputedRange": [start_year, end_year],
-        "hasPng": has_png,
+        "id": hemisphere,
+        "displayName": HEMISPHERE_DISPLAY_NAMES[hemisphere],
         "seasons": seasons_payload,
-        "daysOfWeek": days_payload,
         "weeks": weeks_payload,
         "festiveDays": festive_payload,
         "precomputedYears": precomputed_years,
     }
 
 
+def _build_catalog_payload(
+    *,
+    site_title: str,
+    default_hemisphere: Hemisphere,
+    default_year: int,
+    start_year: int,
+    end_year: int,
+    has_png: bool,
+) -> dict[str, Any]:
+    days_payload = [
+        {
+            "number": d.number,
+            "name": d.name,
+            "shortName": d.short_name,
+            "symbol": d.symbol,
+            "element": d.element,
+            "balanceFocus": d.balance_focus,
+            "balancePrompt": d.balance_prompt,
+        }
+        for d in DAYS_OF_WEEK
+    ]
+
+    return {
+        "siteTitle": site_title,
+        "epochGregorian": EPOCH_GREGORIAN.isoformat(),
+        "defaultHemisphere": default_hemisphere,
+        "defaultYear": default_year,
+        "precomputedRange": [start_year, end_year],
+        "hasPng": has_png,
+        "daysOfWeek": days_payload,
+        "hemispheres": {
+            hemi: _build_hemisphere_payload(
+                hemi,
+                start_year=start_year,
+                end_year=end_year,
+                has_png=has_png,
+            )
+            for hemi in HEMISPHERES
+        },
+    }
+
+
 def _render_css() -> str:
-    return """/* Perpetual Calendar · Southern Hemisphere Almanac Stylesheet */
+    return """/* Perpetual Calendar · Dual-Hemisphere Solar Almanac Stylesheet */
 :root {
   --bg: #f6f2e7;
   --surface: #fcfaf4;
@@ -247,7 +286,7 @@ button, input, select {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(246, 242, 231, 0.92);
+  background: rgba(246, 242, 231, 0.94);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
 }
@@ -255,11 +294,11 @@ button, input, select {
 .topbar-inner {
   max-width: 1320px;
   margin: 0 auto;
-  padding: 14px 22px;
+  padding: 13px 22px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px;
   flex-wrap: wrap;
 }
 
@@ -291,6 +330,50 @@ button, input, select {
   margin: 0;
 }
 
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* Segmented Hemisphere Switcher */
+.hemi-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  gap: 2px;
+}
+
+.hemi-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.16s ease;
+}
+
+.hemi-btn:hover {
+  color: var(--ink);
+}
+
+.hemi-btn.active {
+  background: var(--gold);
+  color: #1f1504;
+  box-shadow: 0 2px 6px rgba(198, 150, 56, 0.35);
+}
+
 .nav-tabs {
   display: flex;
   gap: 6px;
@@ -301,9 +384,9 @@ button, input, select {
   border: 1px solid transparent;
   background: transparent;
   color: var(--ink-muted);
-  padding: 8px 15px;
+  padding: 8px 14px;
   border-radius: 999px;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.18s ease;
@@ -1170,13 +1253,14 @@ button, input, select {
 
 
 def _render_js() -> str:
-    return """/* Perpetual Calendar · Southern Hemisphere Synchronized Client */
+    return """/* Perpetual Calendar · Dual-Hemisphere Synchronized Client */
 (() => {
   "use strict";
 
   const MS_PER_DAY = 86400000;
   const LEAP_DAY_OFFSET = 182;
   const REGULAR_DAYS = 364;
+  const STORAGE_KEY = "perpetual_calendar_hemisphere";
   const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const MONTHS_LONG = [
     "January", "February", "March", "April", "May", "June",
@@ -1188,10 +1272,19 @@ def _render_js() -> str:
   const bootstrapEl = document.getElementById("almanac-bootstrap");
   if (!bootstrapEl) return;
   const DATA = JSON.parse(bootstrapEl.textContent || "{}");
-
-  const SEASON_MAP = Object.fromEntries(DATA.seasons.map((s) => [s.id, s]));
-  const WEEK_MAP = Object.fromEntries(DATA.weeks.map((w) => [w.weekOfYear, w]));
   const DAY_MAP = Object.fromEntries(DATA.daysOfWeek.map((d) => [d.number, d]));
+
+  function getHemiData(hemi) {
+    return DATA.hemispheres[hemi] || DATA.hemispheres.south;
+  }
+
+  function getSeasonMap(hemi) {
+    return Object.fromEntries(getHemiData(hemi).seasons.map((s) => [s.id, s]));
+  }
+
+  function getWeekMap(hemi) {
+    return Object.fromEntries(getHemiData(hemi).weeks.map((w) => [w.weekOfYear, w]));
+  }
 
   function isGregorianLeap(gy) {
     return (gy % 4 === 0 && gy % 100 !== 0) || (gy % 400 === 0);
@@ -1231,7 +1324,28 @@ def _render_js() -> str:
     return `${y}-${m}-${d}`;
   }
 
-  function gregorianToPerpetual(iso) {
+  function resolveInitialHemisphere() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const q = (params.get("hemisphere") || "").toLowerCase();
+      if (q === "south" || q === "north") return q;
+    } catch (_err) {
+      // Ignore query errors on restricted origins
+    }
+    try {
+      const saved = (window.localStorage.getItem(STORAGE_KEY) || "").toLowerCase();
+      if (saved === "south" || saved === "north") return saved;
+    } catch (_err) {
+      // Ignore storage errors on file:// or private mode
+    }
+    return DATA.defaultHemisphere === "north" ? "north" : "south";
+  }
+
+  function gregorianToPerpetual(iso, hemi) {
+    const hData = getHemiData(hemi);
+    const weekMap = getWeekMap(hemi);
+    const isSouth = hemi === "south";
+
     const dt = parseIso(iso);
     const gy = dt.getUTCFullYear();
     const gm = dt.getUTCMonth() + 1;
@@ -1246,10 +1360,11 @@ def _render_js() -> str:
     const gregorianWeekday = WEEKDAYS_LONG[dt.getUTCDay()];
 
     if (isLeapYear && offset === LEAP_DAY_OFFSET) {
-      const f = DATA.festiveDays.leap_day;
+      const f = hData.festiveDays.leap_day;
       return {
         gregorian: iso,
         gregorianWeekday,
+        hemisphere: hemi,
         year: perpetualYear,
         isLeapYear: true,
         dayOfYear,
@@ -1262,16 +1377,17 @@ def _render_js() -> str:
         weekOfSeason: null,
         isBalanceWeek: false,
         iconStem: f.iconStem,
-        marker: "Autumn Equinox · Leap Festive Day",
+        marker: isSouth ? "Autumn Equinox · Leap Festive Day" : "Spring Equinox · Leap Festive Day",
       };
     }
 
     const yearDayOffset = REGULAR_DAYS + (isLeapYear ? 1 : 0);
     if (offset === yearDayOffset) {
-      const f = DATA.festiveDays.year_day;
+      const f = hData.festiveDays.year_day;
       return {
         gregorian: iso,
         gregorianWeekday,
+        hemisphere: hemi,
         year: perpetualYear,
         isLeapYear,
         dayOfYear,
@@ -1284,7 +1400,7 @@ def _render_js() -> str:
         weekOfSeason: null,
         isBalanceWeek: false,
         iconStem: f.iconStem,
-        marker: "Eve of Spring · Day of Time",
+        marker: isSouth ? "Eve of Spring · Day of Time" : "Eve of Autumn · Day of Time",
       };
     }
 
@@ -1293,19 +1409,20 @@ def _render_js() -> str:
     const dayNumber = (regularIndex % 7) + 1;
     const seasonIndex = Math.floor((weekOfYear - 1) / 13);
     const weekOfSeason = ((weekOfYear - 1) % 13) + 1;
-    const season = DATA.seasons[seasonIndex];
-    const weekSpec = WEEK_MAP[weekOfYear];
+    const season = hData.seasons[seasonIndex];
+    const weekSpec = weekMap[weekOfYear];
     const daySpec = DAY_MAP[dayNumber];
 
     let marker = null;
-    if (gm === 9 && gd === 21) marker = "Spring Equinox · New Year";
-    else if (gm === 12 && gd === 21) marker = "Summer Solstice";
-    else if (gm === 3 && gd === 22) marker = "Autumn Equinox";
-    else if (gm === 6 && gd === 21) marker = "Winter Solstice";
+    if (gm === 9 && gd === 21) marker = isSouth ? "Spring Equinox · New Year" : "Autumn Equinox · New Year";
+    else if (gm === 12 && gd === 21) marker = isSouth ? "Summer Solstice" : "Winter Solstice";
+    else if (gm === 3 && gd === 22) marker = isSouth ? "Autumn Equinox" : "Spring Equinox";
+    else if (gm === 6 && gd === 21) marker = isSouth ? "Winter Solstice" : "Summer Solstice";
 
     return {
       gregorian: iso,
       gregorianWeekday,
+      hemisphere: hemi,
       year: perpetualYear,
       isLeapYear,
       dayOfYear,
@@ -1322,8 +1439,9 @@ def _render_js() -> str:
     };
   }
 
-  function getYearSchedule(perpetualYear) {
-    const cached = DATA.precomputedYears[String(perpetualYear)];
+  function getYearSchedule(perpetualYear, hemi) {
+    const hData = getHemiData(hemi);
+    const cached = hData.precomputedYears[String(perpetualYear)];
     if (cached) return cached;
 
     const startGy = 2025 + perpetualYear;
@@ -1339,7 +1457,7 @@ def _render_js() -> str:
 
     for (let i = 0; i < totalDays; i++) {
       const dt = new Date(startDt.getTime() + i * MS_PER_DAY);
-      const entry = gregorianToPerpetual(formatIso(dt));
+      const entry = gregorianToPerpetual(formatIso(dt), hemi);
       if (entry.isFestive) {
         if (entry.festiveKind === "leap_day") leapFestiveDay = entry;
         else yearFestiveDay = entry;
@@ -1350,12 +1468,13 @@ def _render_js() -> str:
 
     const schedule = {
       year: perpetualYear,
+      hemisphere: hemi,
       isLeapYear,
       startDate: formatIso(startDt),
       endDate: formatIso(endDt),
       leapFestiveDay,
       yearFestiveDay,
-      seasons: DATA.seasons.map((s) => ({
+      seasons: hData.seasons.map((s) => ({
         seasonId: s.id,
         weeks: Array.from({ length: 13 }, (_, idx) => {
           const wNum = s.weekStart + idx;
@@ -1363,14 +1482,16 @@ def _render_js() -> str:
         }),
       })),
     };
-    DATA.precomputedYears[String(perpetualYear)] = schedule;
+    hData.precomputedYears[String(perpetualYear)] = schedule;
     return schedule;
   }
 
   // Application State
   const todayIso = getLocalTodayIso();
-  const todayPerpetual = gregorianToPerpetual(todayIso);
+  const initialHemisphere = resolveInitialHemisphere();
+  const todayPerpetual = gregorianToPerpetual(todayIso, initialHemisphere);
   const state = {
+    hemisphere: initialHemisphere,
     activeTab: "calendar",
     selectedIso: todayIso,
     activeYear: todayPerpetual.year >= 1 && todayPerpetual.year <= 20 ? todayPerpetual.year : DATA.defaultYear,
@@ -1378,14 +1499,31 @@ def _render_js() -> str:
     atlasQuery: "",
   };
 
+  function renderHeaderHemisphere() {
+    const hData = getHemiData(state.hemisphere);
+    document.getElementById("brand-sub").textContent = `${hData.displayName} · 52 Weeks + Festive Days`;
+    document.getElementById("brand-mark").src = `assets/${state.hemisphere}/icons/week_01.svg`;
+    document.getElementById("footer-hemi-note").textContent =
+      `Perpetual Calendar · ${hData.displayName} · Global Epoch: Monday, September 21, 2026`;
+    document.querySelectorAll("[data-hemisphere]").forEach((btn) => {
+      const active = btn.dataset.hemisphere === state.hemisphere;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+  }
+
   function renderHero() {
-    const p = gregorianToPerpetual(state.selectedIso);
+    const hemi = state.hemisphere;
+    const hData = getHemiData(hemi);
+    const seasonMap = getSeasonMap(hemi);
+    const weekMap = getWeekMap(hemi);
+    const p = gregorianToPerpetual(state.selectedIso, hemi);
     const hero = document.getElementById("hero-panel");
     const isToday = p.gregorian === todayIso;
 
     let accent = "#c69638";
-    let iconSrc = `assets/icons/${p.iconStem}.svg`;
-    let badges = [];
+    const iconSrc = `assets/${hemi}/icons/${p.iconStem}.svg`;
+    const badges = [];
     let metaLine = "";
     let mottoLine = "";
     let balanceHtml = "";
@@ -1393,12 +1531,13 @@ def _render_js() -> str:
     if (isToday) {
       badges.push('<span class="pill pill-gold">Today · Live Sync</span>');
     }
+    badges.push(`<span class="pill">${hemi === "south" ? "Southern" : "Northern"} Hemisphere</span>`);
     badges.push(
       `<span class="pill">Year ${p.year}${p.isLeapYear ? " · Leap Year ★" : ""}</span>`
     );
 
     if (p.isFestive) {
-      const f = DATA.festiveDays[p.festiveKind];
+      const f = hData.festiveDays[p.festiveKind];
       accent = p.festiveKind === "leap_day" ? "#7e2a53" : "#4a3d6b";
       badges.push(
         `<span class="pill ${p.festiveKind === "leap_day" ? "pill-leap" : "pill-festive"}">${f.symbol} ${f.subtitle}</span>`
@@ -1406,11 +1545,13 @@ def _render_js() -> str:
       metaLine = `Outside the 52-week cycle · Day ${p.dayOfYear} of ${p.isLeapYear ? 366 : 365}`;
       mottoLine = f.motto;
     } else {
-      const season = SEASON_MAP[p.seasonId];
-      const week = WEEK_MAP[p.weekOfYear];
+      const season = seasonMap[p.seasonId];
+      const week = weekMap[p.weekOfYear];
       const daySpec = DAY_MAP[p.dayNumber];
       accent = season.palette.primary;
-      badges.push(`<span class="pill" style="background:${season.palette.softBg};color:${season.palette.primary};border-color:${season.palette.gold};">${season.name} · Week ${p.weekOfSeason} of 13</span>`);
+      badges.push(
+        `<span class="pill" style="background:${season.palette.softBg};color:${season.palette.primary};border-color:${season.palette.gold};">${season.name} · Week ${p.weekOfSeason} of 13</span>`
+      );
       if (p.isBalanceWeek) {
         badges.push('<span class="pill pill-gold">★ Balance &amp; Rest Week</span>');
         balanceHtml = `
@@ -1443,12 +1584,13 @@ def _render_js() -> str:
   }
 
   function renderYearToolbar(sched) {
+    const hData = getHemiData(state.hemisphere);
     document.getElementById("year-heading").innerHTML =
       `Perpetual Year ${sched.year} ${sched.isLeapYear ? '<span class="pill pill-leap" style="vertical-align:middle;margin-left:6px;">★ Leap Year · 2 Festive Days</span>' : '<span class="pill" style="vertical-align:middle;margin-left:6px;">Common Year · 1 Festive Day</span>'}`;
     document.getElementById("year-span").textContent =
-      `${formatLongGregorian(sched.startDate)}  —  ${formatLongGregorian(sched.endDate)}`;
+      `${formatLongGregorian(sched.startDate)}  —  ${formatLongGregorian(sched.endDate)} · ${hData.displayName}`;
 
-    const pills = DATA.seasons.map(
+    const pills = hData.seasons.map(
       (s) => `<a class="season-pill" href="#season-${s.id}" style="color:${s.palette.primary};background:${s.palette.softBg};">${s.name}</a>`
     );
     if (sched.leapFestiveDay) {
@@ -1459,7 +1601,8 @@ def _render_js() -> str:
   }
 
   function renderFestiveBannerHtml(entry, idAttr) {
-    const f = DATA.festiveDays[entry.festiveKind];
+    const hData = getHemiData(state.hemisphere);
+    const f = hData.festiveDays[entry.festiveKind];
     const isLeap = entry.festiveKind === "leap_day";
     const isSelected = entry.gregorian === state.selectedIso;
     const isToday = entry.gregorian === todayIso;
@@ -1485,7 +1628,10 @@ def _render_js() -> str:
   }
 
   function renderCalendarView() {
-    const sched = getYearSchedule(state.activeYear);
+    const hemi = state.hemisphere;
+    const seasonMap = getSeasonMap(hemi);
+    const weekMap = getWeekMap(hemi);
+    const sched = getYearSchedule(state.activeYear, hemi);
     renderYearToolbar(sched);
 
     const dayHeaders = DATA.daysOfWeek
@@ -1499,11 +1645,11 @@ def _render_js() -> str:
       .join("");
 
     const chunks = [];
-    sched.seasons.forEach((seasonSched) => {
-      const s = SEASON_MAP[seasonSched.seasonId];
+    sched.seasons.forEach((seasonSched, quarterIdx) => {
+      const s = seasonMap[seasonSched.seasonId];
       const rows = seasonSched.weeks
         .map((wk) => {
-          const wSpec = WEEK_MAP[wk.weekOfYear];
+          const wSpec = weekMap[wk.weekOfYear];
           const firstIso = wk.days[0].gregorian;
           const lastIso = wk.days[wk.days.length - 1].gregorian;
           const dayCells = wk.days
@@ -1585,7 +1731,8 @@ def _render_js() -> str:
         </article>
       `);
 
-      if (s.id === "summer" && sched.leapFestiveDay) {
+      // Leap Festive Day always sits between Quarter II (index 1) and Quarter III (index 2)
+      if (quarterIdx === 1 && sched.leapFestiveDay) {
         chunks.push(renderFestiveBannerHtml(sched.leapFestiveDay, "festive-leap"));
       }
     });
@@ -1595,21 +1742,22 @@ def _render_js() -> str:
   }
 
   function renderPostersView() {
-    const html = DATA.seasons
+    const hData = getHemiData(state.hemisphere);
+    const html = hData.seasons
       .map(
         (s) => `
         <article class="poster-card">
           <button type="button" class="poster-img-btn" data-open-poster="${s.id}" aria-label="Zoom ${s.name} Poster">
-            <img src="${s.posterSvg}" alt="${s.name} Season Composite Poster" loading="lazy" />
+            <img src="${s.posterSvg}" alt="${s.hemisphereLabel} Composite Poster" loading="lazy" />
           </button>
           <div class="poster-body">
             <span class="pill" style="align-self:flex-start;background:${s.palette.softBg};color:${s.palette.primary};border-color:${s.palette.gold};">${s.hemisphereLabel}</span>
             <h3>${s.name} · Weeks ${s.weekStart}–${s.weekEnd}</h3>
-            <p>${s.tagline}</p>
+            <p>${s.gregorianSpan} · ${s.tagline}</p>
             <div class="poster-actions">
               <button type="button" class="btn btn-primary" data-open-poster="${s.id}">Inspect Full Poster</button>
-              <a class="btn" href="${s.posterSvg}" download="${s.id}.svg">Download SVG</a>
-              ${s.posterPng ? `<a class="btn" href="${s.posterPng}" download="${s.id}.png">Download PNG</a>` : ""}
+              <a class="btn" href="${s.posterSvg}" download="${state.hemisphere}_${s.id}.svg">Download SVG</a>
+              ${s.posterPng ? `<a class="btn" href="${s.posterPng}" download="${state.hemisphere}_${s.id}.png">Download PNG</a>` : ""}
             </div>
           </div>
         </article>
@@ -1620,7 +1768,10 @@ def _render_js() -> str:
   }
 
   function renderAtlasView() {
-    const sched = getYearSchedule(state.activeYear);
+    const hemi = state.hemisphere;
+    const hData = getHemiData(hemi);
+    const seasonMap = getSeasonMap(hemi);
+    const sched = getYearSchedule(state.activeYear, hemi);
     const weekDates = new Map();
     sched.seasons.forEach((ss) => {
       ss.weeks.forEach((wk) => {
@@ -1635,7 +1786,7 @@ def _render_js() -> str:
     const cards = [];
 
     if (state.atlasFilter === "all" || state.atlasFilter === "festive") {
-      [DATA.festiveDays.year_day, DATA.festiveDays.leap_day].forEach((f) => {
+      [hData.festiveDays.year_day, hData.festiveDays.leap_day].forEach((f) => {
         const hay = `${f.name} ${f.subtitle} ${f.motto}`.toLowerCase();
         if (query && !hay.includes(query)) return;
         const dateNote =
@@ -1655,7 +1806,7 @@ def _render_js() -> str:
       });
     }
 
-    DATA.weeks.forEach((w) => {
+    hData.weeks.forEach((w) => {
       if (state.atlasFilter === "festive") return;
       if (state.atlasFilter === "balance" && !w.isBalanceWeek) return;
       if (
@@ -1664,7 +1815,7 @@ def _render_js() -> str:
       ) {
         return;
       }
-      const s = SEASON_MAP[w.seasonId];
+      const s = seasonMap[w.seasonId];
       const hay = `week ${w.weekOfYear} ${w.title} ${w.motto} ${s.name}`.toLowerCase();
       if (query && !hay.includes(query)) return;
 
@@ -1683,6 +1834,23 @@ def _render_js() -> str:
   }
 
   function renderGuideView() {
+    const hemi = state.hemisphere;
+    const hData = getHemiData(hemi);
+    const activeSeasonsList = hData.seasons
+      .map(
+        (s) =>
+          `<li><strong>${s.name} (Weeks ${s.weekStart}–${s.weekEnd}):</strong> ${s.gregorianSpan} · <em>${s.astronomicalArc}</em></li>`
+      )
+      .join("");
+
+    document.getElementById("guide-active-title").textContent =
+      `Seasonal Alignment · ${hData.displayName}`;
+    document.getElementById("guide-active-seasons").innerHTML = `
+      ${activeSeasonsList}
+      <li><strong>Leap Festive Day (Mar 21, leap years):</strong> ${hData.festiveDays.leap_day.subtitle}</li>
+      <li><strong>Year Festive Day (Sep 20, every year):</strong> ${hData.festiveDays.year_day.subtitle}</li>
+    `;
+
     const balanceRows = DATA.daysOfWeek
       .map(
         (d) => `
@@ -1710,9 +1878,12 @@ def _render_js() -> str:
   }
 
   function openWeekModal(weekNum) {
-    const w = WEEK_MAP[weekNum];
-    const s = SEASON_MAP[w.seasonId];
-    const sched = getYearSchedule(state.activeYear);
+    const hemi = state.hemisphere;
+    const seasonMap = getSeasonMap(hemi);
+    const weekMap = getWeekMap(hemi);
+    const w = weekMap[weekNum];
+    const s = seasonMap[w.seasonId];
+    const sched = getYearSchedule(state.activeYear, hemi);
     const seasonSched = sched.seasons.find((item) => item.seasonId === w.seasonId);
     const weekSched = seasonSched.weeks.find((item) => item.weekOfYear === weekNum);
 
@@ -1733,13 +1904,13 @@ def _render_js() -> str:
         <div style="text-align:center;">
           <img src="${w.iconSvg}" alt="${w.title}" style="width:190px;height:190px;" />
           <div style="display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap;">
-            <a class="btn" href="${w.iconSvg}" download="${w.iconStem}.svg">SVG</a>
-            ${w.iconPng ? `<a class="btn" href="${w.iconPng}" download="${w.iconStem}.png">PNG</a>` : ""}
+            <a class="btn" href="${w.iconSvg}" download="${hemi}_${w.iconStem}.svg">SVG</a>
+            ${w.iconPng ? `<a class="btn" href="${w.iconPng}" download="${hemi}_${w.iconStem}.png">PNG</a>` : ""}
           </div>
         </div>
         <div>
           <span class="pill" style="background:${s.palette.softBg};color:${s.palette.primary};border-color:${s.palette.gold};">
-            ${s.name} · Week ${w.weekOfSeason} of 13 · Week ${w.weekOfYear} of 52
+            ${s.hemisphereLabel} · Week ${w.weekOfSeason} of 13 · Week ${w.weekOfYear} of 52
           </span>
           ${w.isBalanceWeek ? '<span class="pill pill-gold" style="margin-left:6px;">★ Balance &amp; Rest</span>' : ""}
           <h2 style="font-family:var(--serif);margin:10px 0 4px;">${w.title}</h2>
@@ -1752,14 +1923,15 @@ def _render_js() -> str:
   }
 
   function openFestiveModal(kind) {
-    const f = DATA.festiveDays[kind];
+    const hemi = state.hemisphere;
+    const f = getHemiData(hemi).festiveDays[kind];
     openModal(`
       <div class="modal-week-layout">
         <div style="text-align:center;">
           <img src="${f.iconSvg}" alt="${f.name}" style="width:190px;height:190px;" />
           <div style="display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap;">
-            <a class="btn" href="${f.iconSvg}" download="${f.iconStem}.svg">SVG</a>
-            ${f.iconPng ? `<a class="btn" href="${f.iconPng}" download="${f.iconStem}.png">PNG</a>` : ""}
+            <a class="btn" href="${f.iconSvg}" download="${hemi}_${f.iconStem}.svg">SVG</a>
+            ${f.iconPng ? `<a class="btn" href="${f.iconPng}" download="${hemi}_${f.iconStem}.png">PNG</a>` : ""}
           </div>
         </div>
         <div>
@@ -1767,32 +1939,61 @@ def _render_js() -> str:
           <h2 style="font-family:var(--serif);margin:10px 0 6px;">${f.name}</h2>
           <p style="font-family:var(--serif);font-style:italic;color:var(--ink-muted);margin:0 0 12px;">“${f.motto}”</p>
           <p style="font-size:0.92rem;color:var(--ink);"><strong>Placement:</strong> ${f.positionDescription}</p>
-          <p style="font-size:0.9rem;color:var(--ink-muted);">Festive Days stand outside the 7-day perpetual week so that every regular season starts on Day of Light and remains locked to fixed Western solar dates across centuries.</p>
+          <p style="font-size:0.9rem;color:var(--ink-muted);">Festive Days stand outside the 7-day perpetual week so that both hemispheres stay synchronized worldwide while locking all four seasons to fixed solar dates.</p>
         </div>
       </div>
     `);
   }
 
   function openPosterModal(seasonId) {
-    const s = SEASON_MAP[seasonId];
+    const hemi = state.hemisphere;
+    const s = getSeasonMap(hemi)[seasonId];
     openModal(
       `
       <h2 style="font-family:var(--serif);margin:0 0 6px;color:${s.palette.primary};">${s.name} · Composite Season Wheel</h2>
       <p style="margin:0 0 14px;color:var(--ink-muted);font-size:0.9rem;">${s.hemisphereLabel} · ${s.gregorianSpan} · ${s.astronomicalArc}</p>
-      <img src="${s.posterSvg}" alt="${s.name} Poster" style="width:100%;max-width:760px;height:auto;border-radius:12px;border:1px solid var(--border);" />
+      <img src="${s.posterSvg}" alt="${s.hemisphereLabel} Poster" style="width:100%;max-width:760px;height:auto;border-radius:12px;border:1px solid var(--border);" />
       <div style="display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap;">
-        <a class="btn btn-primary" href="${s.posterSvg}" download="${s.id}.svg">Download Vector SVG</a>
-        ${s.posterPng ? `<a class="btn" href="${s.posterPng}" download="${s.id}.png">Download High-Res PNG</a>` : ""}
+        <a class="btn btn-primary" href="${s.posterSvg}" download="${hemi}_${s.id}.svg">Download Vector SVG</a>
+        ${s.posterPng ? `<a class="btn" href="${s.posterPng}" download="${hemi}_${s.id}.png">Download High-Res PNG</a>` : ""}
       </div>
       `,
       true
     );
   }
 
+  function renderAll() {
+    renderHeaderHemisphere();
+    renderHero();
+    renderCalendarView();
+    renderPostersView();
+    renderAtlasView();
+    renderGuideView();
+  }
+
+  function setHemisphere(hemi) {
+    if (hemi !== "south" && hemi !== "north") return;
+    if (state.hemisphere === hemi) return;
+    state.hemisphere = hemi;
+    try {
+      window.localStorage.setItem(STORAGE_KEY, hemi);
+    } catch (_err) {
+      // Ignore storage errors
+    }
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set("hemisphere", hemi);
+      window.history.replaceState({}, "", url.toString());
+    } catch (_err) {
+      // Ignore history API errors on file:// origins
+    }
+    renderAll();
+  }
+
   function selectIsoDate(iso) {
     if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(iso)) return;
     state.selectedIso = iso;
-    const p = gregorianToPerpetual(iso);
+    const p = gregorianToPerpetual(iso, state.hemisphere);
     state.activeYear = p.year;
     renderHero();
     renderCalendarView();
@@ -1811,6 +2012,12 @@ def _render_js() -> str:
 
   // Event Wiring
   document.addEventListener("click", (evt) => {
+    const hemiBtn = evt.target.closest("[data-hemisphere]");
+    if (hemiBtn) {
+      setHemisphere(hemiBtn.dataset.hemisphere);
+      return;
+    }
+
     const tabBtn = evt.target.closest(".tab-btn");
     if (tabBtn) {
       setTab(tabBtn.dataset.tab);
@@ -1886,17 +2093,17 @@ def _render_js() -> str:
   });
 
   // Initial render
-  renderHero();
-  renderCalendarView();
-  renderPostersView();
-  renderAtlasView();
-  renderGuideView();
+  renderAll();
 })();
 """
 
 
 def _render_html(payload: dict[str, Any]) -> str:
     title = escape(str(payload["siteTitle"]))
+    default_hemi = str(payload["defaultHemisphere"])
+    default_hemi_name = escape(
+        HEMISPHERE_DISPLAY_NAMES["north" if default_hemi == "north" else "south"]
+    )
     embedded_json = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -1910,18 +2117,24 @@ def _render_html(payload: dict[str, Any]) -> str:
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <img class="brand-mark" src="assets/icons/week_01.svg" alt="Perpetual Calendar Crest" />
+        <img id="brand-mark" class="brand-mark" src="assets/{default_hemi}/icons/week_01.svg" alt="Perpetual Calendar Crest" />
         <div>
           <h1 class="brand-title">Perpetual Calendar</h1>
-          <p class="brand-sub">Southern Hemisphere · 52 Weeks + Festive Days</p>
+          <p id="brand-sub" class="brand-sub">{default_hemi_name} · 52 Weeks + Festive Days</p>
         </div>
       </div>
-      <nav class="nav-tabs" aria-label="Primary Views">
-        <button type="button" class="tab-btn active" data-tab="calendar">Synced Calendar</button>
-        <button type="button" class="tab-btn" data-tab="posters">Season Posters (4)</button>
-        <button type="button" class="tab-btn" data-tab="atlas">52-Week Icon Atlas</button>
-        <button type="button" class="tab-btn" data-tab="guide">Almanac Guide</button>
-      </nav>
+      <div class="topbar-right">
+        <div class="hemi-switch" role="group" aria-label="Hemisphere selector">
+          <button type="button" class="hemi-btn {"active" if default_hemi == "south" else ""}" data-hemisphere="south" aria-pressed="{"true" if default_hemi == "south" else "false"}">South</button>
+          <button type="button" class="hemi-btn {"active" if default_hemi == "north" else ""}" data-hemisphere="north" aria-pressed="{"true" if default_hemi == "north" else "false"}">North</button>
+        </div>
+        <nav class="nav-tabs" aria-label="Primary Views">
+          <button type="button" class="tab-btn active" data-tab="calendar">Synced Calendar</button>
+          <button type="button" class="tab-btn" data-tab="posters">Season Posters (4)</button>
+          <button type="button" class="tab-btn" data-tab="atlas">52-Week Icon Atlas</button>
+          <button type="button" class="tab-btn" data-tab="guide">Almanac Guide</button>
+        </nav>
+      </div>
     </div>
   </header>
 
@@ -1929,7 +2142,7 @@ def _render_html(payload: dict[str, Any]) -> str:
     <!-- Live Synced Hero / Date Inspector -->
     <section id="hero-panel" class="hero" aria-label="Selected Date Inspector">
       <div class="hero-icon-wrap">
-        <img id="hero-icon" class="hero-icon" src="assets/icons/week_01.svg" alt="Week Icon" />
+        <img id="hero-icon" class="hero-icon" src="assets/{default_hemi}/icons/week_01.svg" alt="Week Icon" />
       </div>
       <div>
         <div id="hero-badges" class="hero-badge-row"></div>
@@ -2003,27 +2216,71 @@ def _render_html(payload: dict[str, Any]) -> str:
     <section id="view-guide" class="view-panel">
       <div class="guide-grid">
         <article class="guide-card">
-          <h3>Architecture of the Year</h3>
-          <p>The Perpetual Calendar divides the solar year into <strong>4 equal seasons of 13 weeks</strong> (91 days each = 364 regular days), framed by extra-weekly <strong>Festive Days</strong> outside the 7-day cycle.</p>
+          <h3>Globally Synchronized Year</h3>
+          <p>Both hemispheres share the <strong>exact same Perpetual Year, week numbers (1–52), 7-day cycle, and Festive Days</strong> on every date on Earth—while flipping the seasonal experience, motifs, and equinox/solstice labels by six months.</p>
           <ul>
-            <li><strong>Epoch (Year 1, Day 1):</strong> Monday, September 21, 2026 — <em>Day of Light, Week 1 of Spring</em> (Southern Hemisphere).</li>
+            <li><strong>Global Epoch (Year 1, Day 1):</strong> Monday, September 21, 2026 — <em>Day of Light, Week 1 of 52</em> (Southern Spring / Northern Autumn).</li>
             <li><strong>Common Years (365 days):</strong> 52 weeks + <strong>Day of Time</strong> on September 20.</li>
-            <li><strong>Leap Years (366 days):</strong> 52 weeks + <strong>Day of the Great Turning</strong> on March 21 (Autumn Equinox, between Summer &amp; Autumn) + <strong>Day of Time</strong> on September 20.</li>
+            <li><strong>Leap Years (366 days):</strong> 52 weeks + <strong>Day of the Great Turning</strong> on March 21 (Mid-Year Equinox) + <strong>Day of Time</strong> on September 20.</li>
           </ul>
         </article>
         <article class="guide-card">
-          <h3>Why Mid-Year Leap Placement Locks the Seasons</h3>
-          <p>Because the Leap Festive Day absorbs February 29 on March 21—right between Summer Week 13 and Autumn Week 1—every single season remains anchored to identical Western dates across centuries:</p>
-          <ul>
-            <li><strong>Spring (Weeks 1–13):</strong> September 21 – December 20</li>
-            <li><strong>Summer (Weeks 14–26):</strong> December 21 – March 21 (March 20 in leap years)</li>
-            <li><strong>Leap Festive Day:</strong> March 21 (Leap years only · Very Special Day)</li>
-            <li><strong>Autumn (Weeks 27–39):</strong> March 22 – June 20</li>
-            <li><strong>Winter (Weeks 40–52):</strong> June 21 – September 19</li>
-            <li><strong>Year Festive Day:</strong> September 20 (Every year · Eve of New Year)</li>
-          </ul>
+          <h3 id="guide-active-title">Seasonal Alignment</h3>
+          <p>Placing the Leap Festive Day on March 21 absorbs February 29 cleanly so every quarter remains locked to fixed Western dates forever:</p>
+          <ul id="guide-active-seasons"></ul>
         </article>
       </div>
+      <article class="guide-card" style="margin-top:20px;">
+        <h3>South vs. North Hemisphere Comparison</h3>
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Perpetual Quarter</th>
+              <th>Western Dates</th>
+              <th>Southern Hemisphere</th>
+              <th>Northern Hemisphere</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Weeks 1–13</strong></td>
+              <td>Sep 21 – Dec 20</td>
+              <td>Spring (Spring Equinox → Summer Solstice)</td>
+              <td>Autumn (Autumn Equinox → Winter Solstice)</td>
+            </tr>
+            <tr>
+              <td><strong>Weeks 14–26</strong></td>
+              <td>Dec 21 – Mar 21*</td>
+              <td>Summer (Summer Solstice → Autumn Equinox)</td>
+              <td>Winter (Winter Solstice → Spring Equinox)</td>
+            </tr>
+            <tr>
+              <td><strong>Leap Festive Day</strong></td>
+              <td>Mar 21 (Leap Years)</td>
+              <td>Day of the Great Turning · Autumn Equinox</td>
+              <td>Day of the Great Turning · Spring Equinox</td>
+            </tr>
+            <tr>
+              <td><strong>Weeks 27–39</strong></td>
+              <td>Mar 22 – Jun 20</td>
+              <td>Autumn (Autumn Equinox → Winter Solstice)</td>
+              <td>Spring (Spring Equinox → Summer Solstice)</td>
+            </tr>
+            <tr>
+              <td><strong>Weeks 40–52</strong></td>
+              <td>Jun 21 – Sep 19</td>
+              <td>Winter (Winter Solstice → Spring Equinox)</td>
+              <td>Summer (Summer Solstice → Autumn Equinox)</td>
+            </tr>
+            <tr>
+              <td><strong>Year Festive Day</strong></td>
+              <td>Sep 20 (Every Year)</td>
+              <td>Day of Time · Eve of Spring</td>
+              <td>Day of Time · Eve of Autumn</td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
       <article class="guide-card" style="margin-top:20px;">
         <h3>The 12+1 Rhythm &amp; Week 13 Wheel of Balance</h3>
         <p>Within each 13-week season, Weeks 1–12 are dedicated to <strong>Action</strong> and Week 13 is reserved for <strong>Balance &amp; Rest</strong>—observing the season's fruits, adjusting habits, and preparing for the next turning.</p>
@@ -2042,8 +2299,8 @@ def _render_html(payload: dict[str, Any]) -> str:
     </section>
 
     <footer class="footer">
-      <span>Perpetual Calendar · Southern Hemisphere Almanac · Epoch: Monday, September 21, 2026</span>
-      <span>52 Weekly Icons · 2 Festive Day Emblems · 4 Seasonal 12+1 Composite Wheels</span>
+      <span id="footer-hemi-note">Perpetual Calendar · {default_hemi_name} · Global Epoch: Monday, September 21, 2026</span>
+      <span>Dual-Hemisphere Icons (South &amp; North) · 2 Festive Emblems · 8 Seasonal 12+1 Composite Wheels</span>
     </footer>
   </main>
 
@@ -2066,7 +2323,8 @@ def build_static_site(
     output_dir: Path,
     *,
     assets_dir: Path,
-    site_title: str = "Perpetual Calendar · Southern Hemisphere Almanac",
+    site_title: str = "Perpetual Calendar · Solar Almanac",
+    default_hemisphere: Hemisphere = DEFAULT_HEMISPHERE,
     default_year: int = 1,
     start_year: int = 1,
     end_year: int = 6,
@@ -2074,7 +2332,8 @@ def build_static_site(
     icon_png_size: int = 512,
     season_png_size: int = 1600,
 ) -> BuiltSite:
-    """Generate the self-contained static website synced with the Western calendar."""
+    """Generate the self-contained dual-hemisphere static website synced with the Western calendar."""
+    default_hemi = validate_hemisphere(default_hemisphere)
     resolved_output = output_dir.expanduser().resolve()
     resolved_assets = assets_dir.expanduser().resolve()
 
@@ -2083,36 +2342,49 @@ def build_static_site(
             f"start_year ({start_year}) must be less than or equal to end_year ({end_year})."
         )
 
-    # Ensure visual assets exist before copying them into the site bundle
-    expected_icons_dir = resolved_assets / "icons"
-    expected_seasons_dir = resolved_assets / "seasons"
-    if (
-        not (expected_icons_dir / "week_01.svg").exists()
-        or not (expected_seasons_dir / "spring.svg").exists()
-    ):
-        logger.info(
-            "Assets not found in %s; generating icons and season posters first.",
-            resolved_assets,
-        )
-        generate_all_assets(
-            resolved_assets,
-            export_png=export_png,
-            icon_png_size=icon_png_size,
-            season_png_size=season_png_size,
-        )
+    # Ensure visual assets exist for BOTH hemispheres so the live South/North toggle works offline
+    for hemi in HEMISPHERES:
+        hemi_root = hemisphere_assets_root(resolved_assets, hemi)
+        if (
+            not (hemi_root / "icons" / "week_01.svg").exists()
+            or not (hemi_root / "seasons" / "spring.svg").exists()
+        ):
+            logger.info(
+                "Assets for hemisphere=%s missing in %s; generating now.",
+                hemi,
+                hemi_root,
+            )
+            generate_all_assets(
+                resolved_assets,
+                hemisphere=hemi,
+                export_png=export_png,
+                icon_png_size=icon_png_size,
+                season_png_size=season_png_size,
+            )
 
-    has_png = (expected_icons_dir / "week_01.png").exists() and (
-        expected_seasons_dir / "spring.png"
-    ).exists()
+    has_png = all(
+        (
+            hemisphere_assets_root(resolved_assets, hemi) / "icons" / "week_01.png"
+        ).exists()
+        and (
+            hemisphere_assets_root(resolved_assets, hemi) / "seasons" / "spring.png"
+        ).exists()
+        for hemi in HEMISPHERES
+    )
 
     resolved_output.mkdir(parents=True, exist_ok=True)
     site_assets_dir = resolved_output / "assets"
     if site_assets_dir.exists():
         shutil.rmtree(site_assets_dir)
-    shutil.copytree(resolved_assets, site_assets_dir)
+    for hemi in HEMISPHERES:
+        shutil.copytree(
+            hemisphere_assets_root(resolved_assets, hemi),
+            site_assets_dir / hemi,
+        )
 
     payload = _build_catalog_payload(
         site_title=site_title,
+        default_hemisphere=default_hemi,
         default_year=default_year,
         start_year=start_year,
         end_year=end_year,
@@ -2137,14 +2409,16 @@ def build_static_site(
     index_html.write_text(_render_html(payload), encoding="utf-8")
 
     logger.info(
-        "Built static website in %s (years %d..%d, png=%s)",
+        "Built dual-hemisphere static website in %s (default=%s, years %d..%d, png=%s)",
         resolved_output,
+        default_hemi,
         start_year,
         end_year,
         has_png,
     )
     return BuiltSite(
         output_dir=resolved_output,
+        default_hemisphere=default_hemi,
         index_html=index_html,
         styles_css=styles_css,
         app_js=app_js,

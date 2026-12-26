@@ -10,7 +10,15 @@ from typing import Literal
 import yaml
 from pydantic import BaseModel, Field
 
+from perpetual_calendar.weeks_catalog import Hemisphere
+
 logger = logging.getLogger(__name__)
+
+
+class CalendarSettings(BaseModel):
+    """Default calendar hemisphere configuration."""
+
+    hemisphere: Hemisphere = Field(default="south")
 
 
 class AssetsSettings(BaseModel):
@@ -26,7 +34,8 @@ class SiteSettings(BaseModel):
     """Configuration for the static synchronized website."""
 
     output_dir: Path = Field(default=Path("site"))
-    title: str = Field(default="Perpetual Calendar · Southern Hemisphere Almanac")
+    title: str = Field(default="Perpetual Calendar · Solar Almanac")
+    default_hemisphere: Hemisphere = Field(default="south")
     default_year: int = Field(default=1, ge=-1000, le=3000)
     precomputed_start_year: int = Field(default=1, ge=-1000, le=3000)
     precomputed_end_year: int = Field(default=6, ge=-1000, le=3000)
@@ -41,6 +50,7 @@ class LoggingSettings(BaseModel):
 class AppConfig(BaseModel):
     """Central validated configuration model."""
 
+    calendar: CalendarSettings = Field(default_factory=CalendarSettings)
     assets: AssetsSettings = Field(default_factory=AssetsSettings)
     site: SiteSettings = Field(default_factory=SiteSettings)
     logging: LoggingSettings = Field(default_factory=LoggingSettings)

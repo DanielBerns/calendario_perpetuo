@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Day of the Great Turning — Leap Festive Day · Northern Spring Equinox">
+  <title>Day of the Great Turning — Leap Festive Day · Northern Spring Equinox</title>
+  <defs>
+    <radialGradient id="bg_festive_leap" cx="46%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#7E2A53"/>
+      <stop offset="72%" stop-color="#3D1C52"/>
+      <stop offset="100%" stop-color="#261233"/>
+    </radialGradient>
+  </defs>
+  <g id="festive_leap">
+    <circle cx="128" cy="128" r="120" fill="url(#bg_festive_leap)" stroke="#F2C14E" stroke-width="4.2"/>
+    <circle cx="128" cy="128" r="108" fill="none" stroke="#F2C14E" stroke-width="1.4" stroke-dasharray="4 4"/>
+    <circle cx="242.0" cy="128.0" r="3.2" fill="#F2C14E"/><circle cx="208.6" cy="208.6" r="2.0" fill="#F2C14E"/><circle cx="128.0" cy="242.0" r="3.2" fill="#F2C14E"/><circle cx="47.4" cy="208.6" r="2.0" fill="#F2C14E"/><circle cx="14.0" cy="128.0" r="3.2" fill="#F2C14E"/><circle cx="47.4" cy="47.4" r="2.0" fill="#F2C14E"/><circle cx="128.0" cy="14.0" r="3.2" fill="#F2C14E"/><circle cx="208.6" cy="47.4" r="2.0" fill="#F2C14E"/>
+    <g transform="translate(44, 24) scale(0.84)">
+      
+    <line x1="100.0" y1="44.0" x2="100.0" y2="26.0" stroke="#F2C14E" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="128.0" y1="51.5" x2="137.0" y2="35.9" stroke="#F2C14E" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="148.5" y1="72.0" x2="164.1" y2="63.0" stroke="#F2C14E" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="156.0" y1="100.0" x2="174.0" y2="100.0" stroke="#F2C14E" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="148.5" y1="128.0" x2="164.1" y2="137.0" stroke="#F2C14E" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="128.0" y1="148.5" x2="137.0" y2="164.1" stroke="#F2C14E" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="100.0" y1="156.0" x2="100.0" y2="174.0" stroke="#F2C14E" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="72.0" y1="148.5" x2="63.0" y2="164.1" stroke="#F2C14E" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="51.5" y1="128.0" x2="35.9" y2="137.0" stroke="#F2C14E" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="44.0" y1="100.0" x2="26.0" y2="100.0" stroke="#F2C14E" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="51.5" y1="72.0" x2="35.9" y2="63.0" stroke="#F2C14E" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="72.0" y1="51.5" x2="63.0" y2="35.9" stroke="#F2C14E" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="100" cy="100" r="54" fill="none" stroke="#F2C14E" stroke-width="3.6"/>
+    <ellipse cx="100" cy="100" rx="54" ry="22" transform="rotate(35 100 100)" fill="none" stroke="#FDF7EC" stroke-width="2.4" opacity="0.85"/>
+    <ellipse cx="100" cy="100" rx="54" ry="22" transform="rotate(-35 100 100)" fill="none" stroke="#FDF7EC" stroke-width="2.4" opacity="0.85"/>
+    <polygon points="100.0,60.0 106.1,85.2 128.3,71.7 114.8,93.9 140.0,100.0 114.8,106.1 128.3,128.3 106.1,114.8 100.0,140.0 93.9,114.8 71.7,128.3 85.2,106.1 60.0,100.0 85.2,93.9 71.7,71.7 93.9,85.2" fill="#F2C14E" stroke="#3D1C52" stroke-width="2.4"/>
+    <polygon points="115.6,115.6 100.0,109.0 84.4,115.6 91.0,100.0 84.4,84.4 100.0,91.0 115.6,84.4 109.0,100.0" fill="#FDF7EC" stroke="#3D1C52" stroke-width="2"/>
+    <circle cx="100" cy="100" r="7" fill="#3D1C52" stroke="#F2C14E" stroke-width="2.4"/>
+    
+    </g>
+    <rect x="76" y="196" width="104" height="22" rx="11"
+          fill="#F2C14E" stroke="#FDF7EC" stroke-width="1.3"/>
+    <text x="128" y="211.2" text-anchor="middle"
+          font-family="'Inria Serif', 'Crimson', 'Garamond Libre', Georgia, serif" font-size="10.8" font-weight="700"
+          letter-spacing="1.2" fill="#261233">LEAP DAY</text>
+  </g>
+</svg>

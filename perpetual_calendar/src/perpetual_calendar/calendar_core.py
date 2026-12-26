@@ -1,27 +1,25 @@
-"""Core mathematical engine for the Southern Hemisphere Perpetual Calendar.
+"""Core mathematical engine for the Dual-Hemisphere Perpetual Calendar.
 
 Calendar Definition
 -------------------
-- 52 regular weeks of 7 days (364 days), arranged into 4 seasons of 13 weeks each:
-  Spring (Weeks 1-13), Summer (Weeks 14-26), Autumn (Weeks 27-39), Winter (Weeks 40-52).
-- Week 13 of every season is the Balance & Rest week (12+1 rhythm).
-- Days of the week:
-  1. Day of Light
-  2. Day of the Earth
-  3. Day of the Water
-  4. Day of the Air
-  5. Day of the Stars
-  6. Day of the Moon
-  7. Day of the Sun
-- Epoch: Monday, September 21, 2026 = Day of Light, Week 1 of Spring, Year 1.
-- Perpetual Year Y spans September 21 of Gregorian year (2025 + Y) through
-  September 20 of Gregorian year (2026 + Y).
-- Festive Days (outside the 7-day week and 52-week cycle):
-  * Year Festive Day ("Day of Time"): every year on September 20, right after Winter Week 13.
-  * Leap Festive Day ("Day of the Great Turning"): in leap years (when Gregorian year 2026 + Y
-    contains Feb 29), placed at mid-year on March 21, right between Summer Week 13 and
-    Autumn Week 1. This keeps all four season starts locked to fixed Gregorian dates:
-    Spring Sep 21, Summer Dec 21, Autumn Mar 22, Winter Jun 21, and Day of Time Sep 20.
+- Globally synchronized perpetual year across both hemispheres:
+  * 52 regular weeks of 7 days (364 days), arranged into 4 seasons of 13 weeks each.
+  * Week 13 of every season is the Balance & Rest week (12+1 rhythm).
+  * Days of the week: Day of Light, Day of the Earth, Day of the Water,
+    Day of the Air, Day of the Stars, Day of the Moon, Day of the Sun.
+  * Shared Epoch: Monday, September 21, 2026 = Day of Light, Week 1 of Year 1
+    (Spring Week 1 in the Southern Hemisphere; Autumn Week 1 in the Northern Hemisphere).
+  * Perpetual Year Y spans September 21 of Gregorian year (2025 + Y) through
+    September 20 of Gregorian year (2026 + Y).
+- Hemisphere Parameter (`"south"` | `"north"`):
+  * Southern Hemisphere (`"south"`):
+    Spring (W01–W13, Sep 21–Dec 20), Summer (W14–W26, Dec 21–Mar 21*),
+    Leap Festive Day (Mar 21, Autumn Equinox), Autumn (W27–W39, Mar 22–Jun 20),
+    Winter (W40–W52, Jun 21–Sep 19), Year Festive Day (Sep 20, Eve of Spring).
+  * Northern Hemisphere (`"north"`):
+    Autumn (W01–W13, Sep 21–Dec 20), Winter (W14–W26, Dec 21–Mar 21*),
+    Leap Festive Day (Mar 21, Spring Equinox), Spring (W27–W39, Mar 22–Jun 20),
+    Summer (W40–W52, Jun 21–Sep 19), Year Festive Day (Sep 20, Eve of Autumn).
 """
 
 from __future__ import annotations
@@ -32,15 +30,17 @@ from datetime import date, timedelta
 
 from perpetual_calendar.weeks_catalog import (
     DAYS_OF_WEEK,
-    FESTIVE_LEAP_DAY,
-    FESTIVE_YEAR_DAY,
-    SEASONS,
-    WEEK_BY_NUMBER,
+    DEFAULT_HEMISPHERE,
     DayOfWeekSpec,
     FestiveDaySpec,
     FestiveKind,
+    Hemisphere,
     SeasonSpec,
     WeekSpec,
+    get_festive_day,
+    get_seasons,
+    get_week_by_number,
+    validate_hemisphere,
 )
 
 EPOCH_GREGORIAN = date(2026, 9, 21)
@@ -59,6 +59,7 @@ class PerpetualDate:
     """Complete perpetual calendar representation synced with a Gregorian date."""
 
     gregorian_date: date
+    hemisphere: Hemisphere
     year: int
     is_leap_year: bool
     day_of_year: int
@@ -125,21 +126,33 @@ class PerpetualDate:
 
     @property
     def astronomical_marker(self) -> str | None:
-        """Astronomical / threshold marker when this date starts a season or festive day."""
+        """Hemisphere-accurate astronomical / threshold marker when applicable."""
         month = self.gregorian_date.month
         day = self.gregorian_date.day
+        is_south = self.hemisphere == "south"
+
         if month == 9 and day == 21:
-            return "Spring Equinox · New Year"
+            return (
+                "Spring Equinox · New Year" if is_south else "Autumn Equinox · New Year"
+            )
         if month == 12 and day == 21:
-            return "Summer Solstice"
+            return "Summer Solstice" if is_south else "Winter Solstice"
         if self.festive_day is not None and self.festive_day.kind == "leap_day":
-            return "Autumn Equinox · Leap Festive Day"
+            return (
+                "Autumn Equinox · Leap Festive Day"
+                if is_south
+                else "Spring Equinox · Leap Festive Day"
+            )
         if month == 3 and day == 22:
-            return "Autumn Equinox"
+            return "Autumn Equinox" if is_south else "Spring Equinox"
         if month == 6 and day == 21:
-            return "Winter Solstice"
+            return "Winter Solstice" if is_south else "Summer Solstice"
         if self.festive_day is not None and self.festive_day.kind == "year_day":
-            return "Eve of Spring · Day of Time"
+            return (
+                "Eve of Spring · Day of Time"
+                if is_south
+                else "Eve of Autumn · Day of Time"
+            )
         return None
 
 
@@ -164,6 +177,7 @@ class PerpetualYearSchedule:
     """Full synchronized structure of one perpetual year (365 or 366 days)."""
 
     year: int
+    hemisphere: Hemisphere
     is_leap_year: bool
     start_date: date
     end_date: date
@@ -205,8 +219,12 @@ def parse_yyyymmdd(raw: str) -> date:
         raise ValueError(f"Invalid calendar date '{raw}': {err}") from err
 
 
-def gregorian_to_perpetual(target_date: date) -> PerpetualDate:
-    """Convert any Gregorian date to its exact PerpetualDate representation."""
+def gregorian_to_perpetual(
+    target_date: date,
+    hemisphere: Hemisphere = DEFAULT_HEMISPHERE,
+) -> PerpetualDate:
+    """Convert any Gregorian date to its exact PerpetualDate in `hemisphere`."""
+    hemi = validate_hemisphere(hemisphere)
     sept_21_this_year = date(target_date.year, EPOCH_MONTH, EPOCH_DAY)
     cycle_start_gy = (
         target_date.year if target_date >= sept_21_this_year else target_date.year - 1
@@ -217,15 +235,16 @@ def gregorian_to_perpetual(target_date: date) -> PerpetualDate:
     offset = (target_date - cycle_start).days
     day_of_year = offset + 1
 
-    # Leap Festive Day: March 21 (offset 182) in leap years, between Summer & Autumn
+    # Leap Festive Day: March 21 (offset 182) in leap years, between Quarter II & III
     if leap and offset == LEAP_DAY_OFFSET:
         return PerpetualDate(
             gregorian_date=target_date,
+            hemisphere=hemi,
             year=perpetual_year,
             is_leap_year=True,
             day_of_year=day_of_year,
             is_festive_day=True,
-            festive_day=FESTIVE_LEAP_DAY,
+            festive_day=get_festive_day("leap_day", hemi),
             season=None,
             week_of_year=None,
             week_of_season=None,
@@ -239,11 +258,12 @@ def gregorian_to_perpetual(target_date: date) -> PerpetualDate:
     if offset == year_day_offset:
         return PerpetualDate(
             gregorian_date=target_date,
+            hemisphere=hemi,
             year=perpetual_year,
             is_leap_year=leap,
             day_of_year=day_of_year,
             is_festive_day=True,
-            festive_day=FESTIVE_YEAR_DAY,
+            festive_day=get_festive_day("year_day", hemi),
             season=None,
             week_of_year=None,
             week_of_season=None,
@@ -263,16 +283,18 @@ def gregorian_to_perpetual(target_date: date) -> PerpetualDate:
     day_index = regular_index % DAYS_PER_WEEK
     season_index = (week_of_year - 1) // WEEKS_PER_SEASON
     week_of_season = ((week_of_year - 1) % WEEKS_PER_SEASON) + 1
-    week_spec = WEEK_BY_NUMBER[week_of_year]
+    seasons = get_seasons(hemi)
+    week_spec = get_week_by_number(week_of_year, hemi)
 
     return PerpetualDate(
         gregorian_date=target_date,
+        hemisphere=hemi,
         year=perpetual_year,
         is_leap_year=leap,
         day_of_year=day_of_year,
         is_festive_day=False,
         festive_day=None,
-        season=SEASONS[season_index],
+        season=seasons[season_index],
         week_of_year=week_of_year,
         week_of_season=week_of_season,
         week_spec=week_spec,
@@ -288,7 +310,12 @@ def perpetual_to_gregorian(
     day_of_week: int | None = None,
     festive_kind: FestiveKind | None = None,
 ) -> date:
-    """Convert a Perpetual Calendar date back to its exact Gregorian date."""
+    """Convert a Perpetual Calendar date back to its exact Gregorian date.
+
+    Because both hemispheres share the globally synchronized perpetual year,
+    week numbers (1..52), weekdays (1..7), and festive days map to the same
+    Gregorian date in both hemispheres.
+    """
     start_date, end_date = perpetual_year_bounds(year)
     leap = is_perpetual_leap_year(year)
 
@@ -325,21 +352,29 @@ def perpetual_to_gregorian(
     return start_date + timedelta(days=offset)
 
 
-def generate_year_days(perpetual_year: int) -> list[PerpetualDate]:
+def generate_year_days(
+    perpetual_year: int,
+    hemisphere: Hemisphere = DEFAULT_HEMISPHERE,
+) -> list[PerpetualDate]:
     """Generate every PerpetualDate in chronological order for a perpetual year."""
+    hemi = validate_hemisphere(hemisphere)
     start_date, end_date = perpetual_year_bounds(perpetual_year)
     total_days = (end_date - start_date).days + 1
     return [
-        gregorian_to_perpetual(start_date + timedelta(days=delta))
+        gregorian_to_perpetual(start_date + timedelta(days=delta), hemisphere=hemi)
         for delta in range(total_days)
     ]
 
 
-def generate_year_schedule(perpetual_year: int) -> PerpetualYearSchedule:
+def generate_year_schedule(
+    perpetual_year: int,
+    hemisphere: Hemisphere = DEFAULT_HEMISPHERE,
+) -> PerpetualYearSchedule:
     """Build a structured Season -> Week -> Day schedule for a full perpetual year."""
+    hemi = validate_hemisphere(hemisphere)
     start_date, end_date = perpetual_year_bounds(perpetual_year)
     leap = is_perpetual_leap_year(perpetual_year)
-    all_days = generate_year_days(perpetual_year)
+    all_days = generate_year_days(perpetual_year, hemisphere=hemi)
 
     days_by_week: dict[int, list[PerpetualDate]] = {
         w: [] for w in range(1, WEEKS_PER_YEAR + 1)
@@ -360,10 +395,10 @@ def generate_year_schedule(perpetual_year: int) -> PerpetualYearSchedule:
         raise RuntimeError(f"Year {perpetual_year} schedule missing year_festive_day")
 
     season_schedules: list[SeasonSchedule] = []
-    for season in SEASONS:
+    for season in get_seasons(hemi):
         week_schedules = tuple(
             WeekSchedule(
-                week_spec=WEEK_BY_NUMBER[week_num],
+                week_spec=get_week_by_number(week_num, hemi),
                 days=tuple(days_by_week[week_num]),
             )
             for week_num in range(season.week_start, season.week_end + 1)
@@ -372,6 +407,7 @@ def generate_year_schedule(perpetual_year: int) -> PerpetualYearSchedule:
 
     return PerpetualYearSchedule(
         year=perpetual_year,
+        hemisphere=hemi,
         is_leap_year=leap,
         start_date=start_date,
         end_date=end_date,

@@ -1,4 +1,4 @@
-/* Perpetual Calendar · Southern Hemisphere Almanac Stylesheet */
+/* Perpetual Calendar · Dual-Hemisphere Solar Almanac Stylesheet */
 :root {
   --bg: #f6f2e7;
   --surface: #fcfaf4;
@@ -63,7 +63,7 @@ button, input, select {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(246, 242, 231, 0.92);
+  background: rgba(246, 242, 231, 0.94);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
 }
@@ -71,11 +71,11 @@ button, input, select {
 .topbar-inner {
   max-width: 1320px;
   margin: 0 auto;
-  padding: 14px 22px;
+  padding: 13px 22px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px;
   flex-wrap: wrap;
 }
 
@@ -107,6 +107,50 @@ button, input, select {
   margin: 0;
 }
 
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* Segmented Hemisphere Switcher */
+.hemi-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  gap: 2px;
+}
+
+.hemi-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.16s ease;
+}
+
+.hemi-btn:hover {
+  color: var(--ink);
+}
+
+.hemi-btn.active {
+  background: var(--gold);
+  color: #1f1504;
+  box-shadow: 0 2px 6px rgba(198, 150, 56, 0.35);
+}
+
 .nav-tabs {
   display: flex;
   gap: 6px;
@@ -117,9 +161,9 @@ button, input, select {
   border: 1px solid transparent;
   background: transparent;
   color: var(--ink-muted);
-  padding: 8px 15px;
+  padding: 8px 14px;
   border-radius: 999px;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.18s ease;

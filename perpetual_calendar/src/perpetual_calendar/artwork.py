@@ -1,4 +1,4 @@
-"""Vector SVG & PNG artwork generator for all 52 weeks, 2 festive days, and 4 seasons."""
+"""Vector SVG & PNG artwork generator for both Southern and Northern hemispheres."""
 
 from __future__ import annotations
 
@@ -9,19 +9,23 @@ import subprocess
 from dataclasses import dataclass
 from html import escape
 from pathlib import Path
+from typing import Literal
 
 from perpetual_calendar.svg_motifs import render_motif_fragment
 from perpetual_calendar.weeks_catalog import (
-    FESTIVE_LEAP_DAY,
-    FESTIVE_YEAR_DAY,
-    SEASON_BY_ID,
-    SEASONS,
-    WEEKS,
-    WEEKS_BY_SEASON,
+    DEFAULT_HEMISPHERE,
+    HEMISPHERES,
     FestiveDaySpec,
+    Hemisphere,
     SeasonPalette,
     SeasonSpec,
     WeekSpec,
+    get_festive_day,
+    get_season_by_id,
+    get_seasons,
+    get_weeks,
+    get_weeks_for_season,
+    validate_hemisphere,
 )
 
 logger = logging.getLogger(__name__)
@@ -29,16 +33,24 @@ logger = logging.getLogger(__name__)
 SERIF_FONT = "'Inria Serif', 'Crimson', 'Garamond Libre', Georgia, serif"
 SANS_FONT = "'Inria Sans', 'Cantarell', 'DejaVu Sans', sans-serif"
 
+HemisphereTarget = Hemisphere | Literal["both"]
+
 
 @dataclass(frozen=True, slots=True)
 class GeneratedAssets:
-    """Paths to all generated SVG and PNG assets."""
+    """Paths to all generated SVG and PNG assets for a single hemisphere."""
 
+    hemisphere: Hemisphere
     output_dir: Path
     icon_svgs: dict[str, Path]
     icon_pngs: dict[str, Path]
     season_svgs: dict[str, Path]
     season_pngs: dict[str, Path]
+
+
+def hemisphere_assets_root(base_dir: Path, hemisphere: Hemisphere) -> Path:
+    """Return the hemisphere-scoped asset directory (`<base_dir>/<hemisphere>`)."""
+    return base_dir.expanduser().resolve() / validate_hemisphere(hemisphere)
 
 
 def _rim_dots(
@@ -59,7 +71,7 @@ def _week_medallion_parts(
     id_prefix: str = "",
 ) -> tuple[str, str]:
     """Return (defs_fragment, group_fragment) for a 256x256 week medallion."""
-    season = SEASON_BY_ID[week.season_id]
+    season = get_season_by_id(week.season_id, week.hemisphere)
     p: SeasonPalette = season.palette
     grad_id = f"{id_prefix}bg_{week.icon_stem}"
     glow_id = f"{id_prefix}glow_{week.icon_stem}"
@@ -120,10 +132,11 @@ def _week_medallion_parts(
 
 def render_week_icon_svg(week: WeekSpec) -> str:
     """Render a standalone 256x256 SVG medallion for one of the 52 weeks."""
-    season = SEASON_BY_ID[week.season_id]
+    season = get_season_by_id(week.season_id, week.hemisphere)
     defs, group = _week_medallion_parts(week)
+    hemi_label = "Southern" if week.hemisphere == "south" else "Northern"
     title_text = escape(
-        f"Week {week.week_of_year} ({season.name} Week {week.week_of_season}): {week.title}"
+        f"Week {week.week_of_year} ({hemi_label} {season.name} Week {week.week_of_season}): {week.title}"
     )
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="{title_text}">
@@ -196,7 +209,7 @@ def render_season_poster_svg(season: SeasonSpec) -> str:
     around the solar dial while Week 13 (Balance & Rest) anchors the center.
     """
     p = season.palette
-    season_weeks = WEEKS_BY_SEASON[season.id]
+    season_weeks = get_weeks_for_season(season.id, season.hemisphere)
     action_weeks = season_weeks[:12]
     balance_week = season_weeks[12]
 
@@ -204,15 +217,16 @@ def render_season_poster_svg(season: SeasonSpec) -> str:
     wheel_r = 528.0
     medallion_scale = 0.6875  # 176px diameter (256 * 0.6875)
     medallion_half = 128.0 * medallion_scale  # 88px
+    id_ns = f"poster_{season.hemisphere}_{season.id}_"
 
     all_defs: list[str] = [
         f"""
-        <radialGradient id="poster_bg_{season.id}" cx="50%" cy="46%" r="65%">
+        <radialGradient id="poster_bg_{season.hemisphere}_{season.id}" cx="50%" cy="46%" r="65%">
           <stop offset="0%" stop-color="#FFFFFF"/>
           <stop offset="56%" stop-color="{p.paper}"/>
           <stop offset="100%" stop-color="{p.ring_bg}"/>
         </radialGradient>
-        <radialGradient id="center_halo_{season.id}" cx="50%" cy="50%" r="50%">
+        <radialGradient id="center_halo_{season.hemisphere}_{season.id}" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stop-color="{p.gold}" stop-opacity="0.26"/>
           <stop offset="65%" stop-color="{p.gold}" stop-opacity="0.08"/>
           <stop offset="100%" stop-color="{p.gold}" stop-opacity="0"/>
@@ -229,7 +243,6 @@ def render_season_poster_svg(season: SeasonSpec) -> str:
         wx = cx + wheel_r * math.cos(angle_rad)
         wy = cy + wheel_r * math.sin(angle_rad)
 
-        # Delicate spoke line from inner sanctuary ring to outer icon
         sx1 = cx + 250.0 * math.cos(angle_rad)
         sy1 = cy + 250.0 * math.sin(angle_rad)
         sx2 = cx + (wheel_r - medallion_half - 10.0) * math.cos(angle_rad)
@@ -239,7 +252,6 @@ def render_season_poster_svg(season: SeasonSpec) -> str:
             f'stroke="{p.gold}" stroke-width="1.6" stroke-dasharray="4 6" opacity="0.72"/>'
         )
 
-        # Degree tick on outer guide ring
         tx1 = cx + 356.0 * math.cos(angle_rad)
         ty1 = cy + 356.0 * math.sin(angle_rad)
         tx2 = cx + 372.0 * math.cos(angle_rad)
@@ -249,7 +261,7 @@ def render_season_poster_svg(season: SeasonSpec) -> str:
             f'stroke="{p.primary}" stroke-width="2" opacity="0.45"/>'
         )
 
-        w_defs, w_group = _week_medallion_parts(week, id_prefix=f"poster_{season.id}_")
+        w_defs, w_group = _week_medallion_parts(week, id_prefix=id_ns)
         all_defs.append(w_defs)
 
         gx = wx - medallion_half
@@ -274,15 +286,11 @@ def render_season_poster_svg(season: SeasonSpec) -> str:
             """
         )
 
-    # Center Week 13 (Balance & Rest) embedded at full 256x256 scale
-    b_defs, b_group = _week_medallion_parts(
-        balance_week, id_prefix=f"poster_{season.id}_"
-    )
+    b_defs, b_group = _week_medallion_parts(balance_week, id_prefix=id_ns)
     all_defs.append(b_defs)
     bx = cx - 128.0
     by = cy - 138.0
 
-    # Minor astronomical ticks along the inner compass ring
     compass_ticks: list[str] = []
     for i in range(72):
         rad = math.radians(i * 5.0)
@@ -298,7 +306,7 @@ def render_season_poster_svg(season: SeasonSpec) -> str:
         )
 
     poster_title = escape(
-        f"{season.name} — Perpetual Calendar Season Poster (Weeks {season.week_start}–{season.week_end})"
+        f"{season.hemisphere_label} — Perpetual Calendar Season Poster (Weeks {season.week_start}–{season.week_end})"
     )
     header_sub = escape(
         f"WEEKS {season.week_start}–{season.week_end}   ·   {season.gregorian_span.upper()}   ·   {season.astronomical_arc.upper()}"
@@ -313,7 +321,7 @@ def render_season_poster_svg(season: SeasonSpec) -> str:
   </defs>
 
   <!-- Parchment backdrop & engraved border -->
-  <rect x="0" y="0" width="1600" height="1600" fill="url(#poster_bg_{season.id})"/>
+  <rect x="0" y="0" width="1600" height="1600" fill="url(#poster_bg_{season.hemisphere}_{season.id})"/>
   <rect x="38" y="38" width="1524" height="1524" rx="18" fill="none" stroke="{p.primary}" stroke-width="3"/>
   <rect x="50" y="50" width="1500" height="1500" rx="12" fill="none" stroke="{p.gold}" stroke-width="1.4"/>
   {_corner_flourish(64, 64, 1, 1, p.gold)}
@@ -339,7 +347,7 @@ def render_season_poster_svg(season: SeasonSpec) -> str:
   <circle cx="{cx:.0f}" cy="{cy:.0f}" r="528" fill="none" stroke="{p.gold}" stroke-width="1.8" opacity="0.55"/>
   <circle cx="{cx:.0f}" cy="{cy:.0f}" r="370" fill="none" stroke="{p.primary}" stroke-width="1.5" opacity="0.32"/>
   <circle cx="{cx:.0f}" cy="{cy:.0f}" r="356" fill="none" stroke="{p.gold}" stroke-width="1.1" stroke-dasharray="4 6" opacity="0.5"/>
-  <circle cx="{cx:.0f}" cy="{cy:.0f}" r="250" fill="url(#center_halo_{season.id})" stroke="{p.gold}" stroke-width="2" opacity="0.85"/>
+  <circle cx="{cx:.0f}" cy="{cy:.0f}" r="250" fill="url(#center_halo_{season.hemisphere}_{season.id})" stroke="{p.gold}" stroke-width="2" opacity="0.85"/>
   <circle cx="{cx:.0f}" cy="{cy:.0f}" r="238" fill="none" stroke="{p.primary}" stroke-width="1.1" stroke-dasharray="3 5" opacity="0.45"/>
   {"".join(compass_ticks)}
   {"".join(spokes)}
@@ -398,17 +406,19 @@ def render_svg_to_png(svg_path: Path, png_path: Path, *, size: int) -> Path:
     return png_path
 
 
-def generate_all_assets(
+def generate_hemisphere_assets(
     output_dir: Path,
     *,
+    hemisphere: Hemisphere = DEFAULT_HEMISPHERE,
     export_png: bool = True,
     icon_png_size: int = 512,
     season_png_size: int = 1600,
 ) -> GeneratedAssets:
-    """Generate all 52 weekly icons, 2 festive icons, and 4 seasonal composite posters."""
-    resolved_dir = output_dir.expanduser().resolve()
-    icons_dir = resolved_dir / "icons"
-    seasons_dir = resolved_dir / "seasons"
+    """Generate all 52 weekly icons, 2 festive icons, and 4 seasonal posters for one hemisphere."""
+    hemi = validate_hemisphere(hemisphere)
+    hemi_dir = hemisphere_assets_root(output_dir, hemi)
+    icons_dir = hemi_dir / "icons"
+    seasons_dir = hemi_dir / "seasons"
     icons_dir.mkdir(parents=True, exist_ok=True)
     seasons_dir.mkdir(parents=True, exist_ok=True)
 
@@ -417,8 +427,7 @@ def generate_all_assets(
     season_svgs: dict[str, Path] = {}
     season_pngs: dict[str, Path] = {}
 
-    # 52 Weekly Icons
-    for week in WEEKS:
+    for week in get_weeks(hemi):
         svg_path = icons_dir / f"{week.icon_stem}.svg"
         svg_path.write_text(render_week_icon_svg(week), encoding="utf-8")
         icon_svgs[week.icon_stem] = svg_path
@@ -427,8 +436,8 @@ def generate_all_assets(
             render_svg_to_png(svg_path, png_path, size=icon_png_size)
             icon_pngs[week.icon_stem] = png_path
 
-    # 2 Festive Day Icons
-    for festive in (FESTIVE_YEAR_DAY, FESTIVE_LEAP_DAY):
+    for kind in ("year_day", "leap_day"):
+        festive = get_festive_day(kind, hemi)
         svg_path = icons_dir / f"{festive.icon_stem}.svg"
         svg_path.write_text(render_festive_icon_svg(festive), encoding="utf-8")
         icon_svgs[festive.icon_stem] = svg_path
@@ -437,8 +446,7 @@ def generate_all_assets(
             render_svg_to_png(svg_path, png_path, size=icon_png_size)
             icon_pngs[festive.icon_stem] = png_path
 
-    # 4 Season Composite Posters
-    for season in SEASONS:
+    for season in get_seasons(hemi):
         svg_path = seasons_dir / f"{season.id}.svg"
         svg_path.write_text(render_season_poster_svg(season), encoding="utf-8")
         season_svgs[season.id] = svg_path
@@ -448,16 +456,42 @@ def generate_all_assets(
             season_pngs[season.id] = png_path
 
     logger.info(
-        "Generated %d icons and %d season posters in %s (png=%s)",
+        "Generated %d icons and %d season posters for hemisphere=%s in %s (png=%s)",
         len(icon_svgs),
         len(season_svgs),
-        resolved_dir,
+        hemi,
+        hemi_dir,
         export_png,
     )
     return GeneratedAssets(
-        output_dir=resolved_dir,
+        hemisphere=hemi,
+        output_dir=hemi_dir,
         icon_svgs=icon_svgs,
         icon_pngs=icon_pngs,
         season_svgs=season_svgs,
         season_pngs=season_pngs,
     )
+
+
+def generate_all_assets(
+    output_dir: Path,
+    *,
+    hemisphere: HemisphereTarget = "both",
+    export_png: bool = True,
+    icon_png_size: int = 512,
+    season_png_size: int = 1600,
+) -> dict[Hemisphere, GeneratedAssets]:
+    """Generate icons and season posters for one hemisphere or both hemispheres."""
+    targets: tuple[Hemisphere, ...] = (
+        HEMISPHERES if hemisphere == "both" else (validate_hemisphere(hemisphere),)
+    )
+    return {
+        hemi: generate_hemisphere_assets(
+            output_dir,
+            hemisphere=hemi,
+            export_png=export_png,
+            icon_png_size=icon_png_size,
+            season_png_size=season_png_size,
+        )
+        for hemi in targets
+    }
