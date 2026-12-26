@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Week 20 (Summer Week 7): Thundercloud">
+  <title>Week 20 (Summer Week 7): Thundercloud</title>
+  <defs>
+    <radialGradient id="bg_week_20" cx="42%" cy="35%" r="68%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="52%" stop-color="#FFFBF2"/>
+      <stop offset="100%" stop-color="#FDE6BC"/>
+    </radialGradient>
+    <radialGradient id="glow_week_20" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E09F1F" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#E09F1F" stop-opacity="0"/>
+    </radialGradient>
+    
+  </defs>
+  
+    <g id="week_20">
+      
+        <circle cx="128" cy="128" r="118" fill="url(#bg_week_20)" stroke="#9A3412" stroke-width="3.4"/>
+        <circle cx="128" cy="128" r="110" fill="none" stroke="#E09F1F" stroke-width="1.5"/>
+        <circle cx="128.0" cy="14.0" r="1.8" fill="#E09F1F"/>
+<circle cx="185.0" cy="29.3" r="1.8" fill="#E09F1F"/>
+<circle cx="226.7" cy="71.0" r="1.8" fill="#E09F1F"/>
+<circle cx="242.0" cy="128.0" r="1.8" fill="#E09F1F"/>
+<circle cx="226.7" cy="185.0" r="1.8" fill="#E09F1F"/>
+<circle cx="185.0" cy="226.7" r="1.8" fill="#E09F1F"/>
+<circle cx="128.0" cy="242.0" r="1.8" fill="#E09F1F"/>
+<circle cx="71.0" cy="226.7" r="1.8" fill="#E09F1F"/>
+<circle cx="29.3" cy="185.0" r="1.8" fill="#E09F1F"/>
+<circle cx="14.0" cy="128.0" r="1.8" fill="#E09F1F"/>
+<circle cx="29.3" cy="71.0" r="1.8" fill="#E09F1F"/>
+<circle cx="71.0" cy="29.3" r="1.8" fill="#E09F1F"/>
+        
+      <g transform="translate(52, 34) scale(0.76)">
+        
+    <path d="M 46 106 C 32 106 30 86 46 78 C 52 54 78 44 98 56 C 116 38 148 48 150 74
+             C 168 78 168 106 148 106 Z"
+          fill="#0E7490" fill-opacity="0.25" stroke="#9A3412" stroke-width="3.5" stroke-linejoin="round"/>
+    <polygon points="106,96 76,132 98,132 88,168 128,122 104,122"
+             fill="#E09F1F" stroke="#9A3412" stroke-width="3" stroke-linejoin="round"/>
+    <line x1="56" y1="122" x2="48" y2="142" stroke="#0E7490" stroke-width="2.6" stroke-linecap="round"/>
+    <line x1="146" y1="122" x2="138" y2="142" stroke="#0E7490" stroke-width="2.6" stroke-linecap="round"/>
+    
+      </g>
+      <rect x="88" y="201" width="80" height="24" rx="12"
+            fill="#9A3412" stroke="#E09F1F" stroke-width="1.4"/>
+      <text x="128" y="217.5" text-anchor="middle"
+            font-family="'Inria Serif', 'Crimson', 'Garamond Libre', Georgia, serif" font-size="13" font-weight="700"
+            letter-spacing="1.2" fill="#FFFBF2">W20</text>
+    </g>
+    
+</svg>

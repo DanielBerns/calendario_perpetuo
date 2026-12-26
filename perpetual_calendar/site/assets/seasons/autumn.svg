@@ -1,0 +1,844 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1600" width="1600" height="1600" role="img" aria-label="Autumn — Perpetual Calendar Season Poster (Weeks 27–39)">
+  <title>Autumn — Perpetual Calendar Season Poster (Weeks 27–39)</title>
+  <defs>
+    
+        <radialGradient id="poster_bg_autumn" cx="50%" cy="46%" r="65%">
+          <stop offset="0%" stop-color="#FFFFFF"/>
+          <stop offset="56%" stop-color="#FAF4EC"/>
+          <stop offset="100%" stop-color="#EBDDD0"/>
+        </radialGradient>
+        <radialGradient id="center_halo_autumn" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#C7922E" stop-opacity="0.26"/>
+          <stop offset="65%" stop-color="#C7922E" stop-opacity="0.08"/>
+          <stop offset="100%" stop-color="#C7922E" stop-opacity="0"/>
+        </radialGradient>
+        
+    <radialGradient id="poster_autumn_bg_week_27" cx="42%" cy="35%" r="68%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="52%" stop-color="#FAF4EC"/>
+      <stop offset="100%" stop-color="#EBDDD0"/>
+    </radialGradient>
+    <radialGradient id="poster_autumn_glow_week_27" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#C7922E" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#C7922E" stop-opacity="0"/>
+    </radialGradient>
+    
+    <radialGradient id="poster_autumn_bg_week_28" cx="42%" cy="35%" r="68%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="52%" stop-color="#FAF4EC"/>
+      <stop offset="100%" stop-color="#EBDDD0"/>
+    </radialGradient>
+    <radialGradient id="poster_autumn_glow_week_28" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#C7922E" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#C7922E" stop-opacity="0"/>
+    </radialGradient>
+    
+    <radialGradient id="poster_autumn_bg_week_29" cx="42%" cy="35%" r="68%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="52%" stop-color="#FAF4EC"/>
+      <stop offset="100%" stop-color="#EBDDD0"/>
+    </radialGradient>
+    <radialGradient id="poster_autumn_glow_week_29" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#C7922E" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#C7922E" stop-opacity="0"/>
+    </radialGradient>
+    
+    <radialGradient id="poster_autumn_bg_week_30" cx="42%" cy="35%" r="68%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="52%" stop-color="#FAF4EC"/>
+      <stop offset="100%" stop-color="#EBDDD0"/>
+    </radialGradient>
+    <radialGradient id="poster_autumn_glow_week_30" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#C7922E" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#C7922E" stop-opacity="0"/>
+    </radialGradient>
+    
+    <radialGradient id="poster_autumn_bg_week_31" cx="42%" cy="35%" r="68%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="52%" stop-color="#FAF4EC"/>
+      <stop offset="100%" stop-color="#EBDDD0"/>
+    </radialGradient>
+    <radialGradient id="poster_autumn_glow_week_31" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#C7922E" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#C7922E" stop-opacity="0"/>
+    </radialGradient>
+    
+    <radialGradient id="poster_autumn_bg_week_32" cx="42%" cy="35%" r="68%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="52%" stop-color="#FAF4EC"/>
+      <stop offset="100%" stop-color="#EBDDD0"/>
+    </radialGradient>
+    <radialGradient id="poster_autumn_glow_week_32" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#C7922E" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#C7922E" stop-opacity="0"/>
+    </radialGradient>
+    
+    <radialGradient id="poster_autumn_bg_week_33" cx="42%" cy="35%" r="68%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="52%" stop-color="#FAF4EC"/>
+      <stop offset="100%" stop-color="#EBDDD0"/>
+    </radialGradient>
+    <radialGradient id="poster_autumn_glow_week_33" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#C7922E" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#C7922E" stop-opacity="0"/>
+    </radialGradient>
+    
+    <radialGradient id="poster_autumn_bg_week_34" cx="42%" cy="35%" r="68%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="52%" stop-color="#FAF4EC"/>
+      <stop offset="100%" stop-color="#EBDDD0"/>
+    </radialGradient>
+    <radialGradient id="poster_autumn_glow_week_34" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#C7922E" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#C7922E" stop-opacity="0"/>
+    </radialGradient>
+    
+    <radialGradient id="poster_autumn_bg_week_35" cx="42%" cy="35%" r="68%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="52%" stop-color="#FAF4EC"/>
+      <stop offset="100%" stop-color="#EBDDD0"/>
+    </radialGradient>
+    <radialGradient id="poster_autumn_glow_week_35" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#C7922E" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#C7922E" stop-opacity="0"/>
+    </radialGradient>
+    
+    <radialGradient id="poster_autumn_bg_week_36" cx="42%" cy="35%" r="68%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="52%" stop-color="#FAF4EC"/>
+      <stop offset="100%" stop-color="#EBDDD0"/>
+    </radialGradient>
+    <radialGradient id="poster_autumn_glow_week_36" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#C7922E" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#C7922E" stop-opacity="0"/>
+    </radialGradient>
+    
+    <radialGradient id="poster_autumn_bg_week_37" cx="42%" cy="35%" r="68%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="52%" stop-color="#FAF4EC"/>
+      <stop offset="100%" stop-color="#EBDDD0"/>
+    </radialGradient>
+    <radialGradient id="poster_autumn_glow_week_37" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#C7922E" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#C7922E" stop-opacity="0"/>
+    </radialGradient>
+    
+    <radialGradient id="poster_autumn_bg_week_38" cx="42%" cy="35%" r="68%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="52%" stop-color="#FAF4EC"/>
+      <stop offset="100%" stop-color="#EBDDD0"/>
+    </radialGradient>
+    <radialGradient id="poster_autumn_glow_week_38" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#C7922E" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#C7922E" stop-opacity="0"/>
+    </radialGradient>
+    
+    <radialGradient id="poster_autumn_bg_week_39" cx="42%" cy="35%" r="68%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="52%" stop-color="#FAF4EC"/>
+      <stop offset="100%" stop-color="#EBDDD0"/>
+    </radialGradient>
+    <radialGradient id="poster_autumn_glow_week_39" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#C7922E" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#C7922E" stop-opacity="0"/>
+    </radialGradient>
+    
+  </defs>
+
+  <!-- Parchment backdrop & engraved border -->
+  <rect x="0" y="0" width="1600" height="1600" fill="url(#poster_bg_autumn)"/>
+  <rect x="38" y="38" width="1524" height="1524" rx="18" fill="none" stroke="#7C2D12" stroke-width="3"/>
+  <rect x="50" y="50" width="1500" height="1500" rx="12" fill="none" stroke="#C7922E" stroke-width="1.4"/>
+  <g transform="translate(64,64) scale(1,1)"><path d="M 0 0 L 44 0 M 0 0 L 0 44" stroke="#C7922E" stroke-width="2.6" stroke-linecap="round"/><path d="M 10 10 C 26 10 34 18 34 34" fill="none" stroke="#C7922E" stroke-width="1.6"/><circle cx="10" cy="10" r="3.5" fill="#C7922E"/></g>
+  <g transform="translate(1536,64) scale(-1,1)"><path d="M 0 0 L 44 0 M 0 0 L 0 44" stroke="#C7922E" stroke-width="2.6" stroke-linecap="round"/><path d="M 10 10 C 26 10 34 18 34 34" fill="none" stroke="#C7922E" stroke-width="1.6"/><circle cx="10" cy="10" r="3.5" fill="#C7922E"/></g>
+  <g transform="translate(64,1536) scale(1,-1)"><path d="M 0 0 L 44 0 M 0 0 L 0 44" stroke="#C7922E" stroke-width="2.6" stroke-linecap="round"/><path d="M 10 10 C 26 10 34 18 34 34" fill="none" stroke="#C7922E" stroke-width="1.6"/><circle cx="10" cy="10" r="3.5" fill="#C7922E"/></g>
+  <g transform="translate(1536,1536) scale(-1,-1)"><path d="M 0 0 L 44 0 M 0 0 L 0 44" stroke="#C7922E" stroke-width="2.6" stroke-linecap="round"/><path d="M 10 10 C 26 10 34 18 34 34" fill="none" stroke="#C7922E" stroke-width="1.6"/><circle cx="10" cy="10" r="3.5" fill="#C7922E"/></g>
+
+  <!-- Header typography -->
+  <text x="800" y="102" text-anchor="middle"
+        font-family="'Inria Sans', 'Cantarell', 'DejaVu Sans', sans-serif" font-size="16" font-weight="600" letter-spacing="5"
+        fill="#B45309">SOUTHERN AUTUMN · SEASON III</text>
+  <text x="800" y="168" text-anchor="middle"
+        font-family="'Inria Serif', 'Crimson', 'Garamond Libre', Georgia, serif" font-size="70" font-weight="700" letter-spacing="18"
+        fill="#7C2D12">AUTUMN</text>
+  <text x="800" y="204" text-anchor="middle"
+        font-family="'Inria Sans', 'Cantarell', 'DejaVu Sans', sans-serif" font-size="15.5" font-weight="500" letter-spacing="2.4"
+        fill="#2A1814" opacity="0.82">WEEKS 27–39   ·   MAR 22 – JUN 20   ·   AUTUMN EQUINOX → WINTER SOLSTICE</text>
+  <line x1="420" y1="224" x2="778" y2="224" stroke="#C7922E" stroke-width="1.6"/>
+  <polygon points="800,216 808,224 800,232 792,224" fill="#C7922E"/>
+  <line x1="822" y1="224" x2="1180" y2="224" stroke="#C7922E" stroke-width="1.6"/>
+
+  <!-- Sacred astronomical dial rings & spokes -->
+  <circle cx="800" cy="865" r="528" fill="none" stroke="#C7922E" stroke-width="1.8" opacity="0.55"/>
+  <circle cx="800" cy="865" r="370" fill="none" stroke="#7C2D12" stroke-width="1.5" opacity="0.32"/>
+  <circle cx="800" cy="865" r="356" fill="none" stroke="#C7922E" stroke-width="1.1" stroke-dasharray="4 6" opacity="0.5"/>
+  <circle cx="800" cy="865" r="250" fill="url(#center_halo_autumn)" stroke="#C7922E" stroke-width="2" opacity="0.85"/>
+  <circle cx="800" cy="865" r="238" fill="none" stroke="#7C2D12" stroke-width="1.1" stroke-dasharray="3 5" opacity="0.45"/>
+  <line x1="1160.0" y1="865.0" x2="1170.0" y2="865.0" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="1162.6" y1="896.7" x2="1168.6" y2="897.2" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="1158.5" y1="928.2" x2="1164.4" y2="929.2" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="1151.6" y1="959.2" x2="1157.4" y2="960.8" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="1142.0" y1="989.5" x2="1147.7" y2="991.5" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="1129.9" y1="1018.8" x2="1135.3" y2="1021.4" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="1111.8" y1="1045.0" x2="1120.4" y2="1050.0" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="1098.2" y1="1073.8" x2="1103.1" y2="1077.2" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="1078.8" y1="1099.0" x2="1083.4" y2="1102.8" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="1057.4" y1="1122.4" x2="1061.6" y2="1126.6" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="1034.0" y1="1143.8" x2="1037.8" y2="1148.4" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="1008.8" y1="1163.2" x2="1012.2" y2="1168.1" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="980.0" y1="1176.8" x2="985.0" y2="1185.4" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="953.8" y1="1194.9" x2="956.4" y2="1200.3" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="924.5" y1="1207.0" x2="926.5" y2="1212.7" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="894.2" y1="1216.6" x2="895.8" y2="1222.4" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="863.2" y1="1223.5" x2="864.2" y2="1229.4" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="831.7" y1="1227.6" x2="832.2" y2="1233.6" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="800.0" y1="1225.0" x2="800.0" y2="1235.0" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="768.3" y1="1227.6" x2="767.8" y2="1233.6" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="736.8" y1="1223.5" x2="735.8" y2="1229.4" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="705.8" y1="1216.6" x2="704.2" y2="1222.4" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="675.5" y1="1207.0" x2="673.5" y2="1212.7" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="646.2" y1="1194.9" x2="643.6" y2="1200.3" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="620.0" y1="1176.8" x2="615.0" y2="1185.4" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="591.2" y1="1163.2" x2="587.8" y2="1168.1" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="566.0" y1="1143.8" x2="562.2" y2="1148.4" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="542.6" y1="1122.4" x2="538.4" y2="1126.6" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="521.2" y1="1099.0" x2="516.6" y2="1102.8" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="501.8" y1="1073.8" x2="496.9" y2="1077.2" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="488.2" y1="1045.0" x2="479.6" y2="1050.0" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="470.1" y1="1018.8" x2="464.7" y2="1021.4" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="458.0" y1="989.5" x2="452.3" y2="991.5" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="448.4" y1="959.2" x2="442.6" y2="960.8" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="441.5" y1="928.2" x2="435.6" y2="929.2" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="437.4" y1="896.7" x2="431.4" y2="897.2" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="440.0" y1="865.0" x2="430.0" y2="865.0" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="437.4" y1="833.3" x2="431.4" y2="832.8" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="441.5" y1="801.8" x2="435.6" y2="800.8" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="448.4" y1="770.8" x2="442.6" y2="769.2" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="458.0" y1="740.5" x2="452.3" y2="738.5" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="470.1" y1="711.2" x2="464.7" y2="708.6" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="488.2" y1="685.0" x2="479.6" y2="680.0" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="501.8" y1="656.2" x2="496.9" y2="652.8" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="521.2" y1="631.0" x2="516.6" y2="627.2" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="542.6" y1="607.6" x2="538.4" y2="603.4" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="566.0" y1="586.2" x2="562.2" y2="581.6" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="591.2" y1="566.8" x2="587.8" y2="561.9" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="620.0" y1="553.2" x2="615.0" y2="544.6" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="646.2" y1="535.1" x2="643.6" y2="529.7" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="675.5" y1="523.0" x2="673.5" y2="517.3" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="705.8" y1="513.4" x2="704.2" y2="507.6" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="736.8" y1="506.5" x2="735.8" y2="500.6" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="768.3" y1="502.4" x2="767.8" y2="496.4" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="800.0" y1="505.0" x2="800.0" y2="495.0" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="831.7" y1="502.4" x2="832.2" y2="496.4" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="863.2" y1="506.5" x2="864.2" y2="500.6" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="894.2" y1="513.4" x2="895.8" y2="507.6" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="924.5" y1="523.0" x2="926.5" y2="517.3" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="953.8" y1="535.1" x2="956.4" y2="529.7" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="980.0" y1="553.2" x2="985.0" y2="544.6" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="1008.8" y1="566.8" x2="1012.2" y2="561.9" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="1034.0" y1="586.2" x2="1037.8" y2="581.6" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="1057.4" y1="607.6" x2="1061.6" y2="603.4" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="1078.8" y1="631.0" x2="1083.4" y2="627.2" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="1098.2" y1="656.2" x2="1103.1" y2="652.8" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="1111.8" y1="685.0" x2="1120.4" y2="680.0" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="1129.9" y1="711.2" x2="1135.3" y2="708.6" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="1142.0" y1="740.5" x2="1147.7" y2="738.5" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="1151.6" y1="770.8" x2="1157.4" y2="769.2" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="1158.5" y1="801.8" x2="1164.4" y2="800.8" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/><line x1="1162.6" y1="833.3" x2="1168.6" y2="832.8" stroke="#C7922E" stroke-width="1.2" opacity="0.6"/>
+  <line x1="800.0" y1="615.0" x2="800.0" y2="435.0" stroke="#C7922E" stroke-width="1.6" stroke-dasharray="4 6" opacity="0.72"/><line x1="800.0" y1="509.0" x2="800.0" y2="493.0" stroke="#7C2D12" stroke-width="2" opacity="0.45"/><line x1="925.0" y1="648.5" x2="1015.0" y2="492.6" stroke="#C7922E" stroke-width="1.6" stroke-dasharray="4 6" opacity="0.72"/><line x1="978.0" y1="556.7" x2="986.0" y2="542.8" stroke="#7C2D12" stroke-width="2" opacity="0.45"/><line x1="1016.5" y1="740.0" x2="1172.4" y2="650.0" stroke="#C7922E" stroke-width="1.6" stroke-dasharray="4 6" opacity="0.72"/><line x1="1108.3" y1="687.0" x2="1122.2" y2="679.0" stroke="#7C2D12" stroke-width="2" opacity="0.45"/><line x1="1050.0" y1="865.0" x2="1230.0" y2="865.0" stroke="#C7922E" stroke-width="1.6" stroke-dasharray="4 6" opacity="0.72"/><line x1="1156.0" y1="865.0" x2="1172.0" y2="865.0" stroke="#7C2D12" stroke-width="2" opacity="0.45"/><line x1="1016.5" y1="990.0" x2="1172.4" y2="1080.0" stroke="#C7922E" stroke-width="1.6" stroke-dasharray="4 6" opacity="0.72"/><line x1="1108.3" y1="1043.0" x2="1122.2" y2="1051.0" stroke="#7C2D12" stroke-width="2" opacity="0.45"/><line x1="925.0" y1="1081.5" x2="1015.0" y2="1237.4" stroke="#C7922E" stroke-width="1.6" stroke-dasharray="4 6" opacity="0.72"/><line x1="978.0" y1="1173.3" x2="986.0" y2="1187.2" stroke="#7C2D12" stroke-width="2" opacity="0.45"/><line x1="800.0" y1="1115.0" x2="800.0" y2="1295.0" stroke="#C7922E" stroke-width="1.6" stroke-dasharray="4 6" opacity="0.72"/><line x1="800.0" y1="1221.0" x2="800.0" y2="1237.0" stroke="#7C2D12" stroke-width="2" opacity="0.45"/><line x1="675.0" y1="1081.5" x2="585.0" y2="1237.4" stroke="#C7922E" stroke-width="1.6" stroke-dasharray="4 6" opacity="0.72"/><line x1="622.0" y1="1173.3" x2="614.0" y2="1187.2" stroke="#7C2D12" stroke-width="2" opacity="0.45"/><line x1="583.5" y1="990.0" x2="427.6" y2="1080.0" stroke="#C7922E" stroke-width="1.6" stroke-dasharray="4 6" opacity="0.72"/><line x1="491.7" y1="1043.0" x2="477.8" y2="1051.0" stroke="#7C2D12" stroke-width="2" opacity="0.45"/><line x1="550.0" y1="865.0" x2="370.0" y2="865.0" stroke="#C7922E" stroke-width="1.6" stroke-dasharray="4 6" opacity="0.72"/><line x1="444.0" y1="865.0" x2="428.0" y2="865.0" stroke="#7C2D12" stroke-width="2" opacity="0.45"/><line x1="583.5" y1="740.0" x2="427.6" y2="650.0" stroke="#C7922E" stroke-width="1.6" stroke-dasharray="4 6" opacity="0.72"/><line x1="491.7" y1="687.0" x2="477.8" y2="679.0" stroke="#7C2D12" stroke-width="2" opacity="0.45"/><line x1="675.0" y1="648.5" x2="585.0" y2="492.6" stroke="#C7922E" stroke-width="1.6" stroke-dasharray="4 6" opacity="0.72"/><line x1="622.0" y1="556.7" x2="614.0" y2="542.8" stroke="#7C2D12" stroke-width="2" opacity="0.45"/>
+
+  <!-- 12 Action Weeks arranged clockwise around the seasonal dial -->
+  
+            <g class="season-week-node" data-week="27">
+              <g transform="translate(712.0, 249.0) scale(0.6875)">
+                
+    <g id="poster_autumn_week_27">
+      
+        <circle cx="128" cy="128" r="118" fill="url(#poster_autumn_bg_week_27)" stroke="#7C2D12" stroke-width="3.4"/>
+        <circle cx="128" cy="128" r="110" fill="none" stroke="#C7922E" stroke-width="1.5"/>
+        <circle cx="128.0" cy="14.0" r="1.8" fill="#C7922E"/>
+<circle cx="185.0" cy="29.3" r="1.8" fill="#C7922E"/>
+<circle cx="226.7" cy="71.0" r="1.8" fill="#C7922E"/>
+<circle cx="242.0" cy="128.0" r="1.8" fill="#C7922E"/>
+<circle cx="226.7" cy="185.0" r="1.8" fill="#C7922E"/>
+<circle cx="185.0" cy="226.7" r="1.8" fill="#C7922E"/>
+<circle cx="128.0" cy="242.0" r="1.8" fill="#C7922E"/>
+<circle cx="71.0" cy="226.7" r="1.8" fill="#C7922E"/>
+<circle cx="29.3" cy="185.0" r="1.8" fill="#C7922E"/>
+<circle cx="14.0" cy="128.0" r="1.8" fill="#C7922E"/>
+<circle cx="29.3" cy="71.0" r="1.8" fill="#C7922E"/>
+<circle cx="71.0" cy="29.3" r="1.8" fill="#C7922E"/>
+        
+      <g transform="translate(52, 34) scale(0.76)">
+        
+    <circle cx="100" cy="100" r="58" fill="none" stroke="#C7922E" stroke-width="2.2" stroke-dasharray="5 5"/>
+    <line x1="28" y1="106" x2="172" y2="106" stroke="#7C2D12" stroke-width="4.5" stroke-linecap="round"/>
+    <polygon points="100,40 94,106 106,106" fill="#7C2D12"/>
+    <circle cx="52" cy="106" r="7" fill="#C7922E" stroke="#7C2D12" stroke-width="2.5"/>
+    <circle cx="148" cy="106" r="7" fill="#6B214A" stroke="#7C2D12" stroke-width="2.5"/>
+    <path d="M 52 106 Q 100 146 148 106" fill="none" stroke="#B45309" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="100" cy="40" r="6" fill="#C7922E" stroke="#7C2D12" stroke-width="2"/>
+    <line x1="100" y1="106" x2="100" y2="156" stroke="#7C2D12" stroke-width="2.4" stroke-dasharray="4 4"/>
+    
+      </g>
+      <rect x="88" y="201" width="80" height="24" rx="12"
+            fill="#7C2D12" stroke="#C7922E" stroke-width="1.4"/>
+      <text x="128" y="217.5" text-anchor="middle"
+            font-family="'Inria Serif', 'Crimson', 'Garamond Libre', Georgia, serif" font-size="13" font-weight="700"
+            letter-spacing="1.2" fill="#FAF4EC">W27</text>
+    </g>
+    
+              </g>
+              <rect x="727.0" y="433.0" width="146.0" height="24" rx="12"
+                    fill="#FAF4EC" fill-opacity="0.94" stroke="#C7922E" stroke-width="1.2"/>
+              <text x="800.0" y="449.5" text-anchor="middle"
+                    font-family="'Inria Sans', 'Cantarell', 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="600"
+                    fill="#2A1814">1. Equinox Line</text>
+            </g>
+            
+            <g class="season-week-node" data-week="28">
+              <g transform="translate(976.0, 319.7) scale(0.6875)">
+                
+    <g id="poster_autumn_week_28">
+      
+        <circle cx="128" cy="128" r="118" fill="url(#poster_autumn_bg_week_28)" stroke="#7C2D12" stroke-width="3.4"/>
+        <circle cx="128" cy="128" r="110" fill="none" stroke="#C7922E" stroke-width="1.5"/>
+        <circle cx="128.0" cy="14.0" r="1.8" fill="#C7922E"/>
+<circle cx="185.0" cy="29.3" r="1.8" fill="#C7922E"/>
+<circle cx="226.7" cy="71.0" r="1.8" fill="#C7922E"/>
+<circle cx="242.0" cy="128.0" r="1.8" fill="#C7922E"/>
+<circle cx="226.7" cy="185.0" r="1.8" fill="#C7922E"/>
+<circle cx="185.0" cy="226.7" r="1.8" fill="#C7922E"/>
+<circle cx="128.0" cy="242.0" r="1.8" fill="#C7922E"/>
+<circle cx="71.0" cy="226.7" r="1.8" fill="#C7922E"/>
+<circle cx="29.3" cy="185.0" r="1.8" fill="#C7922E"/>
+<circle cx="14.0" cy="128.0" r="1.8" fill="#C7922E"/>
+<circle cx="29.3" cy="71.0" r="1.8" fill="#C7922E"/>
+<circle cx="71.0" cy="29.3" r="1.8" fill="#C7922E"/>
+        
+      <g transform="translate(52, 34) scale(0.76)">
+        
+    <path d="M 100 74 C 100 54 110 46 124 44" fill="none" stroke="#7C2D12" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 124 44 C 140 42 146 56 136 64 C 128 70 120 62 126 56" fill="none" stroke="#C7922E" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M 98 62 C 76 46 54 54 58 72 C 74 78 90 74 98 62 Z" fill="#B45309" stroke="#7C2D12" stroke-width="2.6"/>
+    <circle cx="78" cy="86" r="11" fill="#6B214A" stroke="#7C2D12" stroke-width="2.6"/><circle cx="75" cy="83" r="2.5" fill="#FAF4EC" opacity="0.6"/>
+<circle cx="100" cy="86" r="11" fill="#6B214A" stroke="#7C2D12" stroke-width="2.6"/><circle cx="97" cy="83" r="2.5" fill="#FAF4EC" opacity="0.6"/>
+<circle cx="122" cy="86" r="11" fill="#6B214A" stroke="#7C2D12" stroke-width="2.6"/><circle cx="119" cy="83" r="2.5" fill="#FAF4EC" opacity="0.6"/>
+<circle cx="88" cy="106" r="11" fill="#6B214A" stroke="#7C2D12" stroke-width="2.6"/><circle cx="85" cy="103" r="2.5" fill="#FAF4EC" opacity="0.6"/>
+<circle cx="112" cy="106" r="11" fill="#6B214A" stroke="#7C2D12" stroke-width="2.6"/><circle cx="109" cy="103" r="2.5" fill="#FAF4EC" opacity="0.6"/>
+<circle cx="78" cy="124" r="11" fill="#6B214A" stroke="#7C2D12" stroke-width="2.6"/><circle cx="75" cy="121" r="2.5" fill="#FAF4EC" opacity="0.6"/>
+<circle cx="100" cy="124" r="11" fill="#6B214A" stroke="#7C2D12" stroke-width="2.6"/><circle cx="97" cy="121" r="2.5" fill="#FAF4EC" opacity="0.6"/>
+<circle cx="122" cy="124" r="11" fill="#6B214A" stroke="#7C2D12" stroke-width="2.6"/><circle cx="119" cy="121" r="2.5" fill="#FAF4EC" opacity="0.6"/>
+<circle cx="90" cy="142" r="11" fill="#6B214A" stroke="#7C2D12" stroke-width="2.6"/><circle cx="87" cy="139" r="2.5" fill="#FAF4EC" opacity="0.6"/>
+<circle cx="110" cy="142" r="11" fill="#6B214A" stroke="#7C2D12" stroke-width="2.6"/><circle cx="107" cy="139" r="2.5" fill="#FAF4EC" opacity="0.6"/>
+<circle cx="100" cy="158" r="11" fill="#6B214A" stroke="#7C2D12" stroke-width="2.6"/><circle cx="97" cy="155" r="2.5" fill="#FAF4EC" opacity="0.6"/>
+    
+      </g>
+      <rect x="88" y="201" width="80" height="24" rx="12"
+            fill="#7C2D12" stroke="#C7922E" stroke-width="1.4"/>
+      <text x="128" y="217.5" text-anchor="middle"
+            font-family="'Inria Serif', 'Crimson', 'Garamond Libre', Georgia, serif" font-size="13" font-weight="700"
+            letter-spacing="1.2" fill="#FAF4EC">W28</text>
+    </g>
+    
+              </g>
+              <rect x="996.0" y="503.7" width="136.0" height="24" rx="12"
+                    fill="#FAF4EC" fill-opacity="0.94" stroke="#C7922E" stroke-width="1.2"/>
+              <text x="1064.0" y="520.2" text-anchor="middle"
+                    font-family="'Inria Sans', 'Cantarell', 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="600"
+                    fill="#2A1814">2. Grape Vine</text>
+            </g>
+            
+            <g class="season-week-node" data-week="29">
+              <g transform="translate(1169.3, 513.0) scale(0.6875)">
+                
+    <g id="poster_autumn_week_29">
+      
+        <circle cx="128" cy="128" r="118" fill="url(#poster_autumn_bg_week_29)" stroke="#7C2D12" stroke-width="3.4"/>
+        <circle cx="128" cy="128" r="110" fill="none" stroke="#C7922E" stroke-width="1.5"/>
+        <circle cx="128.0" cy="14.0" r="1.8" fill="#C7922E"/>
+<circle cx="185.0" cy="29.3" r="1.8" fill="#C7922E"/>
+<circle cx="226.7" cy="71.0" r="1.8" fill="#C7922E"/>
+<circle cx="242.0" cy="128.0" r="1.8" fill="#C7922E"/>
+<circle cx="226.7" cy="185.0" r="1.8" fill="#C7922E"/>
+<circle cx="185.0" cy="226.7" r="1.8" fill="#C7922E"/>
+<circle cx="128.0" cy="242.0" r="1.8" fill="#C7922E"/>
+<circle cx="71.0" cy="226.7" r="1.8" fill="#C7922E"/>
+<circle cx="29.3" cy="185.0" r="1.8" fill="#C7922E"/>
+<circle cx="14.0" cy="128.0" r="1.8" fill="#C7922E"/>
+<circle cx="29.3" cy="71.0" r="1.8" fill="#C7922E"/>
+<circle cx="71.0" cy="29.3" r="1.8" fill="#C7922E"/>
+        
+      <g transform="translate(52, 34) scale(0.76)">
+        
+    <path d="M 38 146 Q 76 156 116 142 T 164 148" fill="none" stroke="#C7922E" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="6 5"/>
+    <g transform="rotate(-18 100 98)">
+      <path d="M 100 36 L 114 66 L 146 58 L 130 88 L 156 106 L 122 116 L 128 136 L 100 124
+               L 72 136 L 78 116 L 44 106 L 70 88 L 54 58 L 86 66 Z"
+            fill="#B45309" stroke="#7C2D12" stroke-width="3.2" stroke-linejoin="round"/>
+      <line x1="100" y1="50" x2="100" y2="156" stroke="#7C2D12" stroke-width="3.4" stroke-linecap="round"/>
+      <line x1="100" y1="86" x2="72" y2="74" stroke="#FAF4EC" stroke-width="2" opacity="0.8"/>
+      <line x1="100" y1="86" x2="128" y2="74" stroke="#FAF4EC" stroke-width="2" opacity="0.8"/>
+      <line x1="100" y1="106" x2="70" y2="106" stroke="#FAF4EC" stroke-width="2" opacity="0.8"/>
+      <line x1="100" y1="106" x2="130" y2="106" stroke="#FAF4EC" stroke-width="2" opacity="0.8"/>
+    </g>
+    
+      </g>
+      <rect x="88" y="201" width="80" height="24" rx="12"
+            fill="#7C2D12" stroke="#C7922E" stroke-width="1.4"/>
+      <text x="128" y="217.5" text-anchor="middle"
+            font-family="'Inria Serif', 'Crimson', 'Garamond Libre', Georgia, serif" font-size="13" font-weight="700"
+            letter-spacing="1.2" fill="#FAF4EC">W29</text>
+    </g>
+    
+              </g>
+              <rect x="1184.3" y="697.0" width="146.0" height="24" rx="12"
+                    fill="#FAF4EC" fill-opacity="0.94" stroke="#C7922E" stroke-width="1.2"/>
+              <text x="1257.3" y="713.5" text-anchor="middle"
+                    font-family="'Inria Sans', 'Cantarell', 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="600"
+                    fill="#2A1814">3. Falling Leaf</text>
+            </g>
+            
+            <g class="season-week-node" data-week="30">
+              <g transform="translate(1240.0, 777.0) scale(0.6875)">
+                
+    <g id="poster_autumn_week_30">
+      
+        <circle cx="128" cy="128" r="118" fill="url(#poster_autumn_bg_week_30)" stroke="#7C2D12" stroke-width="3.4"/>
+        <circle cx="128" cy="128" r="110" fill="none" stroke="#C7922E" stroke-width="1.5"/>
+        <circle cx="128.0" cy="14.0" r="1.8" fill="#C7922E"/>
+<circle cx="185.0" cy="29.3" r="1.8" fill="#C7922E"/>
+<circle cx="226.7" cy="71.0" r="1.8" fill="#C7922E"/>
+<circle cx="242.0" cy="128.0" r="1.8" fill="#C7922E"/>
+<circle cx="226.7" cy="185.0" r="1.8" fill="#C7922E"/>
+<circle cx="185.0" cy="226.7" r="1.8" fill="#C7922E"/>
+<circle cx="128.0" cy="242.0" r="1.8" fill="#C7922E"/>
+<circle cx="71.0" cy="226.7" r="1.8" fill="#C7922E"/>
+<circle cx="29.3" cy="185.0" r="1.8" fill="#C7922E"/>
+<circle cx="14.0" cy="128.0" r="1.8" fill="#C7922E"/>
+<circle cx="29.3" cy="71.0" r="1.8" fill="#C7922E"/>
+<circle cx="71.0" cy="29.3" r="1.8" fill="#C7922E"/>
+        
+      <g transform="translate(52, 34) scale(0.76)">
+        
+    <path d="M 100 56 C 100 42 106 36 116 36" fill="none" stroke="#7C2D12" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M 60 88 C 60 128 78 154 100 162 C 122 154 140 128 140 88 Z"
+          fill="#C7922E" stroke="#7C2D12" stroke-width="3.4"/>
+    <path d="M 52 88 C 52 56 148 56 148 88 Z" fill="#7C2D12" stroke="#7C2D12" stroke-width="3"/>
+    <line x1="66" y1="74" x2="134" y2="74" stroke="#C7922E" stroke-width="2" opacity="0.7"/>
+    <line x1="80" y1="64" x2="74" y2="86" stroke="#C7922E" stroke-width="1.8" opacity="0.7"/>
+    <line x1="100" y1="62" x2="100" y2="86" stroke="#C7922E" stroke-width="1.8" opacity="0.7"/>
+    <line x1="120" y1="64" x2="126" y2="86" stroke="#C7922E" stroke-width="1.8" opacity="0.7"/>
+    <path d="M 78 102 C 74 118 80 134 88 142" fill="none" stroke="#FAF4EC" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+    
+      </g>
+      <rect x="88" y="201" width="80" height="24" rx="12"
+            fill="#7C2D12" stroke="#C7922E" stroke-width="1.4"/>
+      <text x="128" y="217.5" text-anchor="middle"
+            font-family="'Inria Serif', 'Crimson', 'Garamond Libre', Georgia, serif" font-size="13" font-weight="700"
+            letter-spacing="1.2" fill="#FAF4EC">W30</text>
+    </g>
+    
+              </g>
+              <rect x="1243.0" y="961.0" width="170.0" height="24" rx="12"
+                    fill="#FAF4EC" fill-opacity="0.94" stroke="#C7922E" stroke-width="1.2"/>
+              <text x="1328.0" y="977.5" text-anchor="middle"
+                    font-family="'Inria Sans', 'Cantarell', 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="600"
+                    fill="#2A1814">4. Acorn &amp; Oak</text>
+            </g>
+            
+            <g class="season-week-node" data-week="31">
+              <g transform="translate(1169.3, 1041.0) scale(0.6875)">
+                
+    <g id="poster_autumn_week_31">
+      
+        <circle cx="128" cy="128" r="118" fill="url(#poster_autumn_bg_week_31)" stroke="#7C2D12" stroke-width="3.4"/>
+        <circle cx="128" cy="128" r="110" fill="none" stroke="#C7922E" stroke-width="1.5"/>
+        <circle cx="128.0" cy="14.0" r="1.8" fill="#C7922E"/>
+<circle cx="185.0" cy="29.3" r="1.8" fill="#C7922E"/>
+<circle cx="226.7" cy="71.0" r="1.8" fill="#C7922E"/>
+<circle cx="242.0" cy="128.0" r="1.8" fill="#C7922E"/>
+<circle cx="226.7" cy="185.0" r="1.8" fill="#C7922E"/>
+<circle cx="185.0" cy="226.7" r="1.8" fill="#C7922E"/>
+<circle cx="128.0" cy="242.0" r="1.8" fill="#C7922E"/>
+<circle cx="71.0" cy="226.7" r="1.8" fill="#C7922E"/>
+<circle cx="29.3" cy="185.0" r="1.8" fill="#C7922E"/>
+<circle cx="14.0" cy="128.0" r="1.8" fill="#C7922E"/>
+<circle cx="29.3" cy="71.0" r="1.8" fill="#C7922E"/>
+<circle cx="71.0" cy="29.3" r="1.8" fill="#C7922E"/>
+        
+      <g transform="translate(52, 34) scale(0.76)">
+        
+    <circle cx="100" cy="88" r="46" fill="#C7922E" stroke="#7C2D12" stroke-width="3.4"/>
+    <circle cx="84" cy="76" r="10" fill="#B45309" opacity="0.22"/>
+    <circle cx="116" cy="94" r="13" fill="#B45309" opacity="0.18"/>
+    <circle cx="94" cy="108" r="7" fill="#B45309" opacity="0.22"/>
+    <path d="M 34 118 Q 76 108 118 118 T 168 116" fill="none" stroke="#FAF4EC" stroke-width="7" stroke-linecap="round"/>
+    <path d="M 34 118 Q 76 108 118 118 T 168 116" fill="none" stroke="#7C2D12" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M 36 148 Q 100 132 164 148" fill="none" stroke="#7C2D12" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M 52 160 Q 100 148 148 160" fill="none" stroke="#6B214A" stroke-width="2.4" stroke-linecap="round"/>
+    
+      </g>
+      <rect x="88" y="201" width="80" height="24" rx="12"
+            fill="#7C2D12" stroke="#C7922E" stroke-width="1.4"/>
+      <text x="128" y="217.5" text-anchor="middle"
+            font-family="'Inria Serif', 'Crimson', 'Garamond Libre', Georgia, serif" font-size="13" font-weight="700"
+            letter-spacing="1.2" fill="#FAF4EC">W31</text>
+    </g>
+    
+              </g>
+              <rect x="1184.3" y="1225.0" width="146.0" height="24" rx="12"
+                    fill="#FAF4EC" fill-opacity="0.94" stroke="#C7922E" stroke-width="1.2"/>
+              <text x="1257.3" y="1241.5" text-anchor="middle"
+                    font-family="'Inria Sans', 'Cantarell', 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="600"
+                    fill="#2A1814">5. Harvest Moon</text>
+            </g>
+            
+            <g class="season-week-node" data-week="32">
+              <g transform="translate(976.0, 1234.3) scale(0.6875)">
+                
+    <g id="poster_autumn_week_32">
+      
+        <circle cx="128" cy="128" r="118" fill="url(#poster_autumn_bg_week_32)" stroke="#7C2D12" stroke-width="3.4"/>
+        <circle cx="128" cy="128" r="110" fill="none" stroke="#C7922E" stroke-width="1.5"/>
+        <circle cx="128.0" cy="14.0" r="1.8" fill="#C7922E"/>
+<circle cx="185.0" cy="29.3" r="1.8" fill="#C7922E"/>
+<circle cx="226.7" cy="71.0" r="1.8" fill="#C7922E"/>
+<circle cx="242.0" cy="128.0" r="1.8" fill="#C7922E"/>
+<circle cx="226.7" cy="185.0" r="1.8" fill="#C7922E"/>
+<circle cx="185.0" cy="226.7" r="1.8" fill="#C7922E"/>
+<circle cx="128.0" cy="242.0" r="1.8" fill="#C7922E"/>
+<circle cx="71.0" cy="226.7" r="1.8" fill="#C7922E"/>
+<circle cx="29.3" cy="185.0" r="1.8" fill="#C7922E"/>
+<circle cx="14.0" cy="128.0" r="1.8" fill="#C7922E"/>
+<circle cx="29.3" cy="71.0" r="1.8" fill="#C7922E"/>
+<circle cx="71.0" cy="29.3" r="1.8" fill="#C7922E"/>
+        
+      <g transform="translate(52, 34) scale(0.76)">
+        
+    <path d="M 44 142 A 56 56 0 0 1 156 142" fill="#C7922E" fill-opacity="0.28" stroke="#C7922E" stroke-width="2.5"/>
+    <line x1="34" y1="142" x2="166" y2="142" stroke="#7C2D12" stroke-width="3.2" stroke-linecap="round"/>
+    <g transform="translate(100,62) scale(1.0)"><path d="M -20 6 Q -10 -10 0 2 Q 10 -10 20 6" fill="none" stroke="#7C2D12" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(76,84) scale(0.85)"><path d="M -20 6 Q -10 -10 0 2 Q 10 -10 20 6" fill="none" stroke="#7C2D12" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(124,84) scale(0.85)"><path d="M -20 6 Q -10 -10 0 2 Q 10 -10 20 6" fill="none" stroke="#7C2D12" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(54,108) scale(0.72)"><path d="M -20 6 Q -10 -10 0 2 Q 10 -10 20 6" fill="none" stroke="#7C2D12" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(146,108) scale(0.72)"><path d="M -20 6 Q -10 -10 0 2 Q 10 -10 20 6" fill="none" stroke="#7C2D12" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(100,104) scale(0.65)"><path d="M -20 6 Q -10 -10 0 2 Q 10 -10 20 6" fill="none" stroke="#7C2D12" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    
+      </g>
+      <rect x="88" y="201" width="80" height="24" rx="12"
+            fill="#7C2D12" stroke="#C7922E" stroke-width="1.4"/>
+      <text x="128" y="217.5" text-anchor="middle"
+            font-family="'Inria Serif', 'Crimson', 'Garamond Libre', Georgia, serif" font-size="13" font-weight="700"
+            letter-spacing="1.2" fill="#FAF4EC">W32</text>
+    </g>
+    
+              </g>
+              <rect x="979.0" y="1418.3" width="170.0" height="24" rx="12"
+                    fill="#FAF4EC" fill-opacity="0.94" stroke="#C7922E" stroke-width="1.2"/>
+              <text x="1064.0" y="1434.8" text-anchor="middle"
+                    font-family="'Inria Sans', 'Cantarell', 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="600"
+                    fill="#2A1814">6. Migrating Flock</text>
+            </g>
+            
+            <g class="season-week-node" data-week="33">
+              <g transform="translate(712.0, 1305.0) scale(0.6875)">
+                
+    <g id="poster_autumn_week_33">
+      
+        <circle cx="128" cy="128" r="118" fill="url(#poster_autumn_bg_week_33)" stroke="#7C2D12" stroke-width="3.4"/>
+        <circle cx="128" cy="128" r="110" fill="none" stroke="#C7922E" stroke-width="1.5"/>
+        <circle cx="128.0" cy="14.0" r="1.8" fill="#C7922E"/>
+<circle cx="185.0" cy="29.3" r="1.8" fill="#C7922E"/>
+<circle cx="226.7" cy="71.0" r="1.8" fill="#C7922E"/>
+<circle cx="242.0" cy="128.0" r="1.8" fill="#C7922E"/>
+<circle cx="226.7" cy="185.0" r="1.8" fill="#C7922E"/>
+<circle cx="185.0" cy="226.7" r="1.8" fill="#C7922E"/>
+<circle cx="128.0" cy="242.0" r="1.8" fill="#C7922E"/>
+<circle cx="71.0" cy="226.7" r="1.8" fill="#C7922E"/>
+<circle cx="29.3" cy="185.0" r="1.8" fill="#C7922E"/>
+<circle cx="14.0" cy="128.0" r="1.8" fill="#C7922E"/>
+<circle cx="29.3" cy="71.0" r="1.8" fill="#C7922E"/>
+<circle cx="71.0" cy="29.3" r="1.8" fill="#C7922E"/>
+        
+      <g transform="translate(52, 34) scale(0.76)">
+        
+    <path d="M 36 154 Q 100 144 164 154" fill="none" stroke="#7C2D12" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 74 152 L 78 106 L 96 106 L 100 152 Z" fill="#FAF4EC" stroke="#7C2D12" stroke-width="3"/>
+    <path d="M 42 108 C 44 62 130 62 132 108 Z" fill="#B45309" stroke="#7C2D12" stroke-width="3.4"/>
+    <circle cx="72" cy="86" r="6" fill="#FAF4EC"/>
+    <circle cx="96" cy="78" r="5" fill="#FAF4EC"/>
+    <circle cx="110" cy="94" r="4.5" fill="#FAF4EC"/>
+    <path d="M 124 152 L 128 124 L 140 124 L 144 152 Z" fill="#FAF4EC" stroke="#7C2D12" stroke-width="2.8"/>
+    <path d="M 108 126 C 110 98 158 98 160 126 Z" fill="#6B214A" stroke="#7C2D12" stroke-width="3"/>
+    <circle cx="134" cy="112" r="4" fill="#C7922E"/>
+    
+      </g>
+      <rect x="88" y="201" width="80" height="24" rx="12"
+            fill="#7C2D12" stroke="#C7922E" stroke-width="1.4"/>
+      <text x="128" y="217.5" text-anchor="middle"
+            font-family="'Inria Serif', 'Crimson', 'Garamond Libre', Georgia, serif" font-size="13" font-weight="700"
+            letter-spacing="1.2" fill="#FAF4EC">W33</text>
+    </g>
+    
+              </g>
+              <rect x="715.0" y="1489.0" width="170.0" height="24" rx="12"
+                    fill="#FAF4EC" fill-opacity="0.94" stroke="#C7922E" stroke-width="1.2"/>
+              <text x="800.0" y="1505.5" text-anchor="middle"
+                    font-family="'Inria Sans', 'Cantarell', 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="600"
+                    fill="#2A1814">7. Forest Mushroom</text>
+            </g>
+            
+            <g class="season-week-node" data-week="34">
+              <g transform="translate(448.0, 1234.3) scale(0.6875)">
+                
+    <g id="poster_autumn_week_34">
+      
+        <circle cx="128" cy="128" r="118" fill="url(#poster_autumn_bg_week_34)" stroke="#7C2D12" stroke-width="3.4"/>
+        <circle cx="128" cy="128" r="110" fill="none" stroke="#C7922E" stroke-width="1.5"/>
+        <circle cx="128.0" cy="14.0" r="1.8" fill="#C7922E"/>
+<circle cx="185.0" cy="29.3" r="1.8" fill="#C7922E"/>
+<circle cx="226.7" cy="71.0" r="1.8" fill="#C7922E"/>
+<circle cx="242.0" cy="128.0" r="1.8" fill="#C7922E"/>
+<circle cx="226.7" cy="185.0" r="1.8" fill="#C7922E"/>
+<circle cx="185.0" cy="226.7" r="1.8" fill="#C7922E"/>
+<circle cx="128.0" cy="242.0" r="1.8" fill="#C7922E"/>
+<circle cx="71.0" cy="226.7" r="1.8" fill="#C7922E"/>
+<circle cx="29.3" cy="185.0" r="1.8" fill="#C7922E"/>
+<circle cx="14.0" cy="128.0" r="1.8" fill="#C7922E"/>
+<circle cx="29.3" cy="71.0" r="1.8" fill="#C7922E"/>
+<circle cx="71.0" cy="29.3" r="1.8" fill="#C7922E"/>
+        
+      <g transform="translate(52, 34) scale(0.76)">
+        
+    <path d="M 78 52 C 56 56 54 90 74 96" fill="none" stroke="#7C2D12" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M 122 52 C 144 56 146 90 126 96" fill="none" stroke="#7C2D12" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M 80 44 L 120 44 L 114 66 C 134 80 136 122 114 146 L 118 160 L 82 160 L 86 146
+             C 64 122 66 80 86 66 Z"
+          fill="#C7922E" stroke="#7C2D12" stroke-width="3.4" stroke-linejoin="round"/>
+    <line x1="72" y1="100" x2="128" y2="100" stroke="#7C2D12" stroke-width="3"/>
+    <path d="M 72 112 Q 86 102 100 112 T 128 112" fill="none" stroke="#6B214A" stroke-width="2.8"/>
+    <rect x="74" y="38" width="52" height="8" rx="4" fill="#7C2D12"/>
+    
+      </g>
+      <rect x="88" y="201" width="80" height="24" rx="12"
+            fill="#7C2D12" stroke="#C7922E" stroke-width="1.4"/>
+      <text x="128" y="217.5" text-anchor="middle"
+            font-family="'Inria Serif', 'Crimson', 'Garamond Libre', Georgia, serif" font-size="13" font-weight="700"
+            letter-spacing="1.2" fill="#FAF4EC">W34</text>
+    </g>
+    
+              </g>
+              <rect x="459.0" y="1418.3" width="154.0" height="24" rx="12"
+                    fill="#FAF4EC" fill-opacity="0.94" stroke="#C7922E" stroke-width="1.2"/>
+              <text x="536.0" y="1434.8" text-anchor="middle"
+                    font-family="'Inria Sans', 'Cantarell', 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="600"
+                    fill="#2A1814">8. Golden Vessel</text>
+            </g>
+            
+            <g class="season-week-node" data-week="35">
+              <g transform="translate(254.7, 1041.0) scale(0.6875)">
+                
+    <g id="poster_autumn_week_35">
+      
+        <circle cx="128" cy="128" r="118" fill="url(#poster_autumn_bg_week_35)" stroke="#7C2D12" stroke-width="3.4"/>
+        <circle cx="128" cy="128" r="110" fill="none" stroke="#C7922E" stroke-width="1.5"/>
+        <circle cx="128.0" cy="14.0" r="1.8" fill="#C7922E"/>
+<circle cx="185.0" cy="29.3" r="1.8" fill="#C7922E"/>
+<circle cx="226.7" cy="71.0" r="1.8" fill="#C7922E"/>
+<circle cx="242.0" cy="128.0" r="1.8" fill="#C7922E"/>
+<circle cx="226.7" cy="185.0" r="1.8" fill="#C7922E"/>
+<circle cx="185.0" cy="226.7" r="1.8" fill="#C7922E"/>
+<circle cx="128.0" cy="242.0" r="1.8" fill="#C7922E"/>
+<circle cx="71.0" cy="226.7" r="1.8" fill="#C7922E"/>
+<circle cx="29.3" cy="185.0" r="1.8" fill="#C7922E"/>
+<circle cx="14.0" cy="128.0" r="1.8" fill="#C7922E"/>
+<circle cx="29.3" cy="71.0" r="1.8" fill="#C7922E"/>
+<circle cx="71.0" cy="29.3" r="1.8" fill="#C7922E"/>
+        
+      <g transform="translate(52, 34) scale(0.76)">
+        
+    <line x1="100.0" y1="100.0" x2="166.0" y2="100.0" stroke="#7C2D12" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="100.0" y1="100.0" x2="146.7" y2="146.7" stroke="#7C2D12" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="100.0" y1="100.0" x2="100.0" y2="166.0" stroke="#7C2D12" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="100.0" y1="100.0" x2="53.3" y2="146.7" stroke="#7C2D12" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="100.0" y1="100.0" x2="34.0" y2="100.0" stroke="#7C2D12" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="100.0" y1="100.0" x2="53.3" y2="53.3" stroke="#7C2D12" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="100.0" y1="100.0" x2="100.0" y2="34.0" stroke="#7C2D12" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="100.0" y1="100.0" x2="146.7" y2="53.3" stroke="#7C2D12" stroke-width="2.2" stroke-linecap="round"/>
+    <polygon points="118.0,100.0 112.7,112.7 100.0,118.0 87.3,112.7 82.0,100.0 87.3,87.3 100.0,82.0 112.7,87.3" fill="none" stroke="#B45309" stroke-width="2"/>
+<polygon points="134.0,100.0 124.0,124.0 100.0,134.0 76.0,124.0 66.0,100.0 76.0,76.0 100.0,66.0 124.0,76.0" fill="none" stroke="#C7922E" stroke-width="2"/>
+<polygon points="150.0,100.0 135.4,135.4 100.0,150.0 64.6,135.4 50.0,100.0 64.6,64.6 100.0,50.0 135.4,64.6" fill="none" stroke="#B45309" stroke-width="2"/>
+<polygon points="164.0,100.0 145.3,145.3 100.0,164.0 54.7,145.3 36.0,100.0 54.7,54.7 100.0,36.0 145.3,54.7" fill="none" stroke="#C7922E" stroke-width="2"/>
+    <circle cx="124.0" cy="124.0" r="3.5" fill="#C7922E" stroke="#7C2D12" stroke-width="1.4"/>
+<circle cx="64.6" cy="135.4" r="3.5" fill="#C7922E" stroke="#7C2D12" stroke-width="1.4"/>
+<circle cx="135.4" cy="64.6" r="3.5" fill="#C7922E" stroke="#7C2D12" stroke-width="1.4"/>
+    <circle cx="100" cy="100" r="6" fill="#6B214A" stroke="#7C2D12" stroke-width="2"/>
+    
+      </g>
+      <rect x="88" y="201" width="80" height="24" rx="12"
+            fill="#7C2D12" stroke="#C7922E" stroke-width="1.4"/>
+      <text x="128" y="217.5" text-anchor="middle"
+            font-family="'Inria Serif', 'Crimson', 'Garamond Libre', Georgia, serif" font-size="13" font-weight="700"
+            letter-spacing="1.2" fill="#FAF4EC">W35</text>
+    </g>
+    
+              </g>
+              <rect x="274.7" y="1225.0" width="136.0" height="24" rx="12"
+                    fill="#FAF4EC" fill-opacity="0.94" stroke="#C7922E" stroke-width="1.2"/>
+              <text x="342.7" y="1241.5" text-anchor="middle"
+                    font-family="'Inria Sans', 'Cantarell', 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="600"
+                    fill="#2A1814">9. Orb Weaver</text>
+            </g>
+            
+            <g class="season-week-node" data-week="36">
+              <g transform="translate(184.0, 777.0) scale(0.6875)">
+                
+    <g id="poster_autumn_week_36">
+      
+        <circle cx="128" cy="128" r="118" fill="url(#poster_autumn_bg_week_36)" stroke="#7C2D12" stroke-width="3.4"/>
+        <circle cx="128" cy="128" r="110" fill="none" stroke="#C7922E" stroke-width="1.5"/>
+        <circle cx="128.0" cy="14.0" r="1.8" fill="#C7922E"/>
+<circle cx="185.0" cy="29.3" r="1.8" fill="#C7922E"/>
+<circle cx="226.7" cy="71.0" r="1.8" fill="#C7922E"/>
+<circle cx="242.0" cy="128.0" r="1.8" fill="#C7922E"/>
+<circle cx="226.7" cy="185.0" r="1.8" fill="#C7922E"/>
+<circle cx="185.0" cy="226.7" r="1.8" fill="#C7922E"/>
+<circle cx="128.0" cy="242.0" r="1.8" fill="#C7922E"/>
+<circle cx="71.0" cy="226.7" r="1.8" fill="#C7922E"/>
+<circle cx="29.3" cy="185.0" r="1.8" fill="#C7922E"/>
+<circle cx="14.0" cy="128.0" r="1.8" fill="#C7922E"/>
+<circle cx="29.3" cy="71.0" r="1.8" fill="#C7922E"/>
+<circle cx="71.0" cy="29.3" r="1.8" fill="#C7922E"/>
+        
+      <g transform="translate(52, 34) scale(0.76)">
+        
+    <polygon points="36,128 84,64 124,128" fill="#6B214A" fill-opacity="0.32" stroke="#7C2D12" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="84,128 128,74 166,128" fill="#7C2D12" fill-opacity="0.24" stroke="#7C2D12" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="138" cy="54" r="11" fill="#C7922E" stroke="#7C2D12" stroke-width="2.2"/>
+    <path d="M 32 126 Q 66 116 100 126 T 168 126" fill="none" stroke="#FAF4EC" stroke-width="9" stroke-linecap="round"/>
+    <path d="M 32 126 Q 66 116 100 126 T 168 126" fill="none" stroke="#7C2D12" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 40 144 Q 72 134 104 144 T 160 144" fill="none" stroke="#B45309" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 54 160 Q 100 152 146 160" fill="none" stroke="#C7922E" stroke-width="2.6" stroke-linecap="round"/>
+    
+      </g>
+      <rect x="88" y="201" width="80" height="24" rx="12"
+            fill="#7C2D12" stroke="#C7922E" stroke-width="1.4"/>
+      <text x="128" y="217.5" text-anchor="middle"
+            font-family="'Inria Serif', 'Crimson', 'Garamond Libre', Georgia, serif" font-size="13" font-weight="700"
+            letter-spacing="1.2" fill="#FAF4EC">W36</text>
+    </g>
+    
+              </g>
+              <rect x="199.0" y="961.0" width="146.0" height="24" rx="12"
+                    fill="#FAF4EC" fill-opacity="0.94" stroke="#C7922E" stroke-width="1.2"/>
+              <text x="272.0" y="977.5" text-anchor="middle"
+                    font-family="'Inria Sans', 'Cantarell', 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="600"
+                    fill="#2A1814">10. Valley Mist</text>
+            </g>
+            
+            <g class="season-week-node" data-week="37">
+              <g transform="translate(254.7, 513.0) scale(0.6875)">
+                
+    <g id="poster_autumn_week_37">
+      
+        <circle cx="128" cy="128" r="118" fill="url(#poster_autumn_bg_week_37)" stroke="#7C2D12" stroke-width="3.4"/>
+        <circle cx="128" cy="128" r="110" fill="none" stroke="#C7922E" stroke-width="1.5"/>
+        <circle cx="128.0" cy="14.0" r="1.8" fill="#C7922E"/>
+<circle cx="185.0" cy="29.3" r="1.8" fill="#C7922E"/>
+<circle cx="226.7" cy="71.0" r="1.8" fill="#C7922E"/>
+<circle cx="242.0" cy="128.0" r="1.8" fill="#C7922E"/>
+<circle cx="226.7" cy="185.0" r="1.8" fill="#C7922E"/>
+<circle cx="185.0" cy="226.7" r="1.8" fill="#C7922E"/>
+<circle cx="128.0" cy="242.0" r="1.8" fill="#C7922E"/>
+<circle cx="71.0" cy="226.7" r="1.8" fill="#C7922E"/>
+<circle cx="29.3" cy="185.0" r="1.8" fill="#C7922E"/>
+<circle cx="14.0" cy="128.0" r="1.8" fill="#C7922E"/>
+<circle cx="29.3" cy="71.0" r="1.8" fill="#C7922E"/>
+<circle cx="71.0" cy="29.3" r="1.8" fill="#C7922E"/>
+        
+      <g transform="translate(52, 34) scale(0.76)">
+        
+    <circle cx="100" cy="106" r="56" fill="#C7922E" opacity="0.22"/>
+    <circle cx="100" cy="106" r="38" fill="#C7922E" opacity="0.26"/>
+    <path d="M 86 46 A 14 14 0 0 1 114 46" fill="none" stroke="#7C2D12" stroke-width="3.5"/>
+    <line x1="100" y1="32" x2="100" y2="54" stroke="#7C2D12" stroke-width="3.2" stroke-linecap="round"/>
+    <rect x="76" y="54" width="48" height="10" rx="4" fill="#7C2D12"/>
+    <rect x="76" y="144" width="48" height="10" rx="4" fill="#7C2D12"/>
+    <path d="M 80 64 C 60 88 60 120 80 144 L 120 144 C 140 120 140 88 120 64 Z"
+          fill="#C7922E" stroke="#7C2D12" stroke-width="3.4"/>
+    <path d="M 100 84 C 110 96 110 116 100 124 C 90 116 90 96 100 84 Z" fill="#FAF4EC" stroke="#B45309" stroke-width="2"/>
+    <line x1="100" y1="154" x2="100" y2="168" stroke="#6B214A" stroke-width="4" stroke-linecap="round"/>
+    
+      </g>
+      <rect x="88" y="201" width="80" height="24" rx="12"
+            fill="#7C2D12" stroke="#C7922E" stroke-width="1.4"/>
+      <text x="128" y="217.5" text-anchor="middle"
+            font-family="'Inria Serif', 'Crimson', 'Garamond Libre', Georgia, serif" font-size="13" font-weight="700"
+            letter-spacing="1.2" fill="#FAF4EC">W37</text>
+    </g>
+    
+              </g>
+              <rect x="265.7" y="697.0" width="154.0" height="24" rx="12"
+                    fill="#FAF4EC" fill-opacity="0.94" stroke="#C7922E" stroke-width="1.2"/>
+              <text x="342.7" y="713.5" text-anchor="middle"
+                    font-family="'Inria Sans', 'Cantarell', 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="600"
+                    fill="#2A1814">11. Lantern Glow</text>
+            </g>
+            
+            <g class="season-week-node" data-week="38">
+              <g transform="translate(448.0, 319.7) scale(0.6875)">
+                
+    <g id="poster_autumn_week_38">
+      
+        <circle cx="128" cy="128" r="118" fill="url(#poster_autumn_bg_week_38)" stroke="#7C2D12" stroke-width="3.4"/>
+        <circle cx="128" cy="128" r="110" fill="none" stroke="#C7922E" stroke-width="1.5"/>
+        <circle cx="128.0" cy="14.0" r="1.8" fill="#C7922E"/>
+<circle cx="185.0" cy="29.3" r="1.8" fill="#C7922E"/>
+<circle cx="226.7" cy="71.0" r="1.8" fill="#C7922E"/>
+<circle cx="242.0" cy="128.0" r="1.8" fill="#C7922E"/>
+<circle cx="226.7" cy="185.0" r="1.8" fill="#C7922E"/>
+<circle cx="185.0" cy="226.7" r="1.8" fill="#C7922E"/>
+<circle cx="128.0" cy="242.0" r="1.8" fill="#C7922E"/>
+<circle cx="71.0" cy="226.7" r="1.8" fill="#C7922E"/>
+<circle cx="29.3" cy="185.0" r="1.8" fill="#C7922E"/>
+<circle cx="14.0" cy="128.0" r="1.8" fill="#C7922E"/>
+<circle cx="29.3" cy="71.0" r="1.8" fill="#C7922E"/>
+<circle cx="71.0" cy="29.3" r="1.8" fill="#C7922E"/>
+        
+      <g transform="translate(52, 34) scale(0.76)">
+        
+    <circle cx="128" cy="64" r="18" fill="#C7922E" opacity="0.5"/>
+    <path d="M 100 164 L 100 94" stroke="#7C2D12" stroke-width="6" stroke-linecap="round"/>
+    <path d="M 100 116 C 84 102 68 92 50 76" fill="none" stroke="#7C2D12" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 100 108 C 118 92 134 80 150 64" fill="none" stroke="#7C2D12" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 74 96 C 68 78 66 64 68 50" fill="none" stroke="#7C2D12" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 124 88 C 132 70 138 58 142 46" fill="none" stroke="#7C2D12" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 100 94 C 96 72 90 56 84 44" fill="none" stroke="#7C2D12" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 100 94 C 106 74 112 60 116 48" fill="none" stroke="#7C2D12" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 60 164 Q 100 156 140 164" fill="none" stroke="#7C2D12" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="68" cy="50" r="3" fill="#B45309"/>
+    <circle cx="116" cy="48" r="3" fill="#B45309"/>
+    
+      </g>
+      <rect x="88" y="201" width="80" height="24" rx="12"
+            fill="#7C2D12" stroke="#C7922E" stroke-width="1.4"/>
+      <text x="128" y="217.5" text-anchor="middle"
+            font-family="'Inria Serif', 'Crimson', 'Garamond Libre', Georgia, serif" font-size="13" font-weight="700"
+            letter-spacing="1.2" fill="#FAF4EC">W38</text>
+    </g>
+    
+              </g>
+              <rect x="455.0" y="503.7" width="162.0" height="24" rx="12"
+                    fill="#FAF4EC" fill-opacity="0.94" stroke="#C7922E" stroke-width="1.2"/>
+              <text x="536.0" y="520.2" text-anchor="middle"
+                    font-family="'Inria Sans', 'Cantarell', 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="600"
+                    fill="#2A1814">12. Bare Branches</text>
+            </g>
+            
+
+  <!-- Center Sanctuary: Week 13 (Balance & Rest) -->
+  <g class="season-balance-center" data-week="39">
+    <text x="800" y="699" text-anchor="middle"
+          font-family="'Inria Sans', 'Cantarell', 'DejaVu Sans', sans-serif" font-size="14" font-weight="700" letter-spacing="3.5"
+          fill="#B45309">WEEK 13 · BALANCE &amp; REST</text>
+    <g transform="translate(672.0, 727.0)">
+      
+    <g id="poster_autumn_week_39">
+      
+        <circle cx="128" cy="128" r="120" fill="url(#poster_autumn_bg_week_39)" stroke="#C7922E" stroke-width="4.5"/>
+        <circle cx="128" cy="128" r="111" fill="none" stroke="#7C2D12" stroke-width="1.6"/>
+        <circle cx="128" cy="128" r="105" fill="none" stroke="#C7922E" stroke-width="1.2" stroke-dasharray="3 4"/>
+        <circle cx="128" cy="114" r="76" fill="url(#poster_autumn_glow_week_39)"/>
+        <circle cx="128.0" cy="12.5" r="2.0" fill="#C7922E"/>
+<circle cx="157.9" cy="16.4" r="2.0" fill="#C7922E"/>
+<circle cx="185.8" cy="28.0" r="2.0" fill="#C7922E"/>
+<circle cx="209.7" cy="46.3" r="2.0" fill="#C7922E"/>
+<circle cx="228.0" cy="70.2" r="2.0" fill="#C7922E"/>
+<circle cx="239.6" cy="98.1" r="2.0" fill="#C7922E"/>
+<circle cx="243.5" cy="128.0" r="2.0" fill="#C7922E"/>
+<circle cx="239.6" cy="157.9" r="2.0" fill="#C7922E"/>
+<circle cx="228.0" cy="185.8" r="2.0" fill="#C7922E"/>
+<circle cx="209.7" cy="209.7" r="2.0" fill="#C7922E"/>
+<circle cx="185.8" cy="228.0" r="2.0" fill="#C7922E"/>
+<circle cx="157.9" cy="239.6" r="2.0" fill="#C7922E"/>
+<circle cx="128.0" cy="243.5" r="2.0" fill="#C7922E"/>
+<circle cx="98.1" cy="239.6" r="2.0" fill="#C7922E"/>
+<circle cx="70.3" cy="228.0" r="2.0" fill="#C7922E"/>
+<circle cx="46.3" cy="209.7" r="2.0" fill="#C7922E"/>
+<circle cx="28.0" cy="185.8" r="2.0" fill="#C7922E"/>
+<circle cx="16.4" cy="157.9" r="2.0" fill="#C7922E"/>
+<circle cx="12.5" cy="128.0" r="2.0" fill="#C7922E"/>
+<circle cx="16.4" cy="98.1" r="2.0" fill="#C7922E"/>
+<circle cx="28.0" cy="70.2" r="2.0" fill="#C7922E"/>
+<circle cx="46.3" cy="46.3" r="2.0" fill="#C7922E"/>
+<circle cx="70.2" cy="28.0" r="2.0" fill="#C7922E"/>
+<circle cx="98.1" cy="16.4" r="2.0" fill="#C7922E"/>
+        <polygon points="128,4 132,12 140,16 132,20 128,28 124,20 116,16 124,12"
+                 fill="#C7922E" stroke="#7C2D12" stroke-width="1.2"/>
+        
+      <g transform="translate(52, 34) scale(0.76)">
+        
+    <circle cx="100" cy="100" r="62" fill="none" stroke="#C7922E" stroke-width="2.6"/>
+    <path d="M 52 100 A 48 48 0 0 1 148 100" fill="none" stroke="#6B214A" stroke-width="3.2"/>
+    <path d="M 148 100 A 48 48 0 0 1 52 100" fill="none" stroke="#B45309" stroke-width="3.2"/>
+    <line x1="44" y1="100" x2="156" y2="100" stroke="#7C2D12" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M 56 104 A 22 18 0 0 0 96 104 Z" fill="#C7922E" stroke="#7C2D12" stroke-width="2.6"/>
+    <path d="M 104 104 A 22 18 0 0 0 144 104 Z" fill="#6B214A" stroke="#7C2D12" stroke-width="2.6"/>
+    <polygon points="100.0,54.0 102.3,62.5 109.9,58.1 105.5,65.7 114.0,68.0 105.5,70.3 109.9,77.9 102.3,73.5 100.0,82.0 97.7,73.5 90.1,77.9 94.5,70.3 86.0,68.0 94.5,65.7 90.1,58.1 97.7,62.5" fill="#C7922E" stroke="#7C2D12" stroke-width="2"/>
+    <circle cx="100" cy="100" r="6" fill="#FAF4EC" stroke="#7C2D12" stroke-width="2.6"/>
+    
+      </g>
+      <rect x="88" y="201" width="80" height="24" rx="12"
+            fill="#C7922E" stroke="#7C2D12" stroke-width="1.4"/>
+      <text x="128" y="217.5" text-anchor="middle"
+            font-family="'Inria Serif', 'Crimson', 'Garamond Libre', Georgia, serif" font-size="13" font-weight="700"
+            letter-spacing="1.2" fill="#2A1814">W39 · ★</text>
+    </g>
+    
+    </g>
+    <text x="800" y="1013" text-anchor="middle"
+          font-family="'Inria Serif', 'Crimson', 'Garamond Libre', Georgia, serif" font-size="24" font-weight="700" letter-spacing="2.2"
+          fill="#7C2D12">AUTUMN BALANCE</text>
+    <text x="800" y="1039" text-anchor="middle"
+          font-family="'Inria Serif', 'Crimson', 'Garamond Libre', Georgia, serif" font-style="italic" font-size="13.2"
+          fill="#2A1814" opacity="0.82">Weigh the harvest and prune habits before frost.</text>
+  </g>
+
+  <!-- Footer colophon -->
+  <line x1="220" y1="1520" x2="1380" y2="1520" stroke="#C7922E" stroke-width="1.2" opacity="0.7"/>
+  <text x="800" y="1546" text-anchor="middle"
+        font-family="'Inria Sans', 'Cantarell', 'DejaVu Sans', sans-serif" font-size="13.5" font-weight="500" letter-spacing="2.6"
+        fill="#2A1814" opacity="0.76">12 WEEKS OF ACTION · 1 WEEK OF BALANCE &amp; REST · LIGHT · EARTH · WATER · AIR · STARS · MOON · SUN</text>
+</svg>

@@ -1,0 +1,18 @@
+# Perpetual Calendar Configuration Example
+# Copy to config/settings.yaml to customize defaults.
+
+assets:
+  output_dir: "assets"
+  icon_png_size: 512
+  season_png_size: 1600
+  export_png: true
+
+site:
+  output_dir: "site"
+  title: "Perpetual Calendar · Southern Hemisphere Almanac"
+  default_year: 1
+  precomputed_start_year: 1
+  precomputed_end_year: 6
+
+logging:
+  level: "INFO"

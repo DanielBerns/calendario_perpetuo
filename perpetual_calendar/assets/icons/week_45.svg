@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Week 45 (Winter Week 6): Owl Watch">
+  <title>Week 45 (Winter Week 6): Owl Watch</title>
+  <defs>
+    <radialGradient id="bg_week_45" cx="42%" cy="35%" r="68%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="52%" stop-color="#F4F7FB"/>
+      <stop offset="100%" stop-color="#DAE5F4"/>
+    </radialGradient>
+    <radialGradient id="glow_week_45" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#C9A24B" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#C9A24B" stop-opacity="0"/>
+    </radialGradient>
+    
+  </defs>
+  
+    <g id="week_45">
+      
+        <circle cx="128" cy="128" r="118" fill="url(#bg_week_45)" stroke="#1E3A5F" stroke-width="3.4"/>
+        <circle cx="128" cy="128" r="110" fill="none" stroke="#C9A24B" stroke-width="1.5"/>
+        <circle cx="128.0" cy="14.0" r="1.8" fill="#C9A24B"/>
+<circle cx="185.0" cy="29.3" r="1.8" fill="#C9A24B"/>
+<circle cx="226.7" cy="71.0" r="1.8" fill="#C9A24B"/>
+<circle cx="242.0" cy="128.0" r="1.8" fill="#C9A24B"/>
+<circle cx="226.7" cy="185.0" r="1.8" fill="#C9A24B"/>
+<circle cx="185.0" cy="226.7" r="1.8" fill="#C9A24B"/>
+<circle cx="128.0" cy="242.0" r="1.8" fill="#C9A24B"/>
+<circle cx="71.0" cy="226.7" r="1.8" fill="#C9A24B"/>
+<circle cx="29.3" cy="185.0" r="1.8" fill="#C9A24B"/>
+<circle cx="14.0" cy="128.0" r="1.8" fill="#C9A24B"/>
+<circle cx="29.3" cy="71.0" r="1.8" fill="#C9A24B"/>
+<circle cx="71.0" cy="29.3" r="1.8" fill="#C9A24B"/>
+        
+      <g transform="translate(52, 34) scale(0.76)">
+        
+    <path d="M 64 56 L 78 68 C 92 64 108 64 122 68 L 136 56 L 134 86 C 142 114 134 148 100 160
+             C 66 148 58 114 66 86 Z"
+          fill="#3B6998" stroke="#1E3A5F" stroke-width="3.4" stroke-linejoin="round"/>
+    <circle cx="84" cy="92" r="14" fill="#F4F7FB" stroke="#1E3A5F" stroke-width="2.8"/>
+    <circle cx="116" cy="92" r="14" fill="#F4F7FB" stroke="#1E3A5F" stroke-width="2.8"/>
+    <circle cx="84" cy="92" r="6" fill="#1E3A5F"/>
+    <circle cx="116" cy="92" r="6" fill="#1E3A5F"/>
+    <circle cx="82" cy="90" r="2" fill="#C9A24B"/>
+    <circle cx="114" cy="90" r="2" fill="#C9A24B"/>
+    <polygon points="100,98 94,110 106,110" fill="#C9A24B" stroke="#1E3A5F" stroke-width="2"/>
+    <path d="M 80 124 Q 100 134 120 124" fill="none" stroke="#F4F7FB" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M 86 138 Q 100 146 114 138" fill="none" stroke="#F4F7FB" stroke-width="2.2" stroke-linecap="round"/>
+    
+      </g>
+      <rect x="88" y="201" width="80" height="24" rx="12"
+            fill="#1E3A5F" stroke="#C9A24B" stroke-width="1.4"/>
+      <text x="128" y="217.5" text-anchor="middle"
+            font-family="'Inria Serif', 'Crimson', 'Garamond Libre', Georgia, serif" font-size="13" font-weight="700"
+            letter-spacing="1.2" fill="#F4F7FB">W45</text>
+    </g>
+    
+</svg>
